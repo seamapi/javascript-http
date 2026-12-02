@@ -178,6 +178,7 @@ export type UnmanagedDevice = {
     | 'sensi_thermostat'
     | 'sensibo_thermostat'
     | 'cielo_thermostat'
+    | 'honeywell_tcc_thermostat'
     | 'smartthings_thermostat'
     | 'ios_phone'
     | 'android_phone'

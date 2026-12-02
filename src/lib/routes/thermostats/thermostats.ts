@@ -806,6 +806,7 @@ export type ThermostatsListParameters = {
     | 'sensi_thermostat'
     | 'sensibo_thermostat'
     | 'cielo_thermostat'
+    | 'honeywell_tcc_thermostat'
     | 'smartthings_thermostat'
     | undefined
   /**
@@ -820,6 +821,7 @@ export type ThermostatsListParameters = {
         | 'sensi_thermostat'
         | 'sensibo_thermostat'
         | 'cielo_thermostat'
+        | 'honeywell_tcc_thermostat'
         | 'smartthings_thermostat'
       >
     | undefined
@@ -829,6 +831,7 @@ export type ThermostatsListParameters = {
   manufacturer?:
     | 'ecobee'
     | 'honeywell_resideo'
+    | 'honeywell_tcc'
     | 'cielo'
     | 'nest'
     | 'sensi'
