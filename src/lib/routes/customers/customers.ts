@@ -1039,6 +1039,10 @@ export type CustomersCreatePortalParameters = {
                */
               exclude?: boolean | undefined
               /**
+               * Indicates whether to hide the portal's card scanner, where the customer scans any card on their encoders to see what it holds and which reservation or Access Grant it belongs to. Verifying a reservation's card stays available wherever the customer can encode cards.
+               */
+              exclude_card_scanning?: boolean | undefined
+              /**
                * Indicates whether to prevent the customer from converting their devices between managed and unmanaged. Managed devices are billed.
                */
               exclude_device_management?: boolean | undefined

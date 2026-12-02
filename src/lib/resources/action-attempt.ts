@@ -223,6 +223,14 @@ export type ActionAttempt =
        */
       result: {
         /**
+         * IDs of the [Access Grants](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) whose access methods use the credential on the scanned card. Use these to find the reservation or person the card belongs to. Empty when the card does not match a credential on Seam or the credential is not part of an Access Grant. A single card can belong to more than one Access Grant.
+         */
+        access_grant_ids?: Array<string> | undefined
+        /**
+         * IDs of the access methods that use the credential on the scanned card. Empty when the card does not match a credential on Seam or the credential is not used by an access method.
+         */
+        access_method_ids?: Array<string> | undefined
+        /**
          * Snapshot of credential data read from the physical encoder.
          */
         acs_credential_on_encoder: {
@@ -1372,7 +1380,7 @@ export type ActionAttempt =
         display_name: string
 
         /**
-         * Human-readable sentence describing where the access method sits in its relationship with the device or access system, for example `Awaiting encoding`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `is_issued`, `errors`, and `pending_mutations`.
+         * Human-readable sentence describing where the access method sits in its relationship with the device or access system, for example `Ready for encoding`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `is_issued`, `errors`, and `pending_mutations`.
          */
         display_status: string
 
