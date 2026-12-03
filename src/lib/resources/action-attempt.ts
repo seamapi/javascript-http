@@ -1396,7 +1396,8 @@ export type ActionAttempt =
           /**
            * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
            */
-          error_code: 'failed_to_issue' | 'access_not_provisioned'
+          error_code:
+            'failed_to_issue' | 'access_not_provisioned' | 'failed_to_delete'
 
           /**
            * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.

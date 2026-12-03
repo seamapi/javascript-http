@@ -89,10 +89,10 @@
     "axios-retry": "^4.4.2"
   },
   "devDependencies": {
-    "@seamapi/blueprint": "^1.13.2",
+    "@seamapi/blueprint": "^1.15.1",
     "@seamapi/fake-seam-connect": "^2.0.4",
-    "@seamapi/smith": "^1.2.0",
-    "@seamapi/types": "1.1250.0",
+    "@seamapi/smith": "^1.4.0",
+    "@seamapi/types": "1.1276.0",
     "@types/jsonwebtoken": "^9.0.6",
     "@types/node": "^26.6.6",
     "ava": "^8.0.1",

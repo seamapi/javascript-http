@@ -2646,6 +2646,48 @@ export type SeamEvent =
     }
   | {
       /**
+       * IDs of the access grants associated with this access method.
+       */
+      access_grant_ids: Array<string>
+
+      /**
+       * Keys of the access grants associated with this access method (if present).
+       */
+      access_grant_keys?: Array<string> | undefined
+      /**
+       * ID of the affected access method.
+       */
+      access_method_id: string
+
+      /**
+       * Date and time at which the event was created.
+       */
+      created_at: string
+
+      /**
+       * Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+       */
+      event_description: string
+
+      /**
+       * ID of the event.
+       */
+      event_id: string
+
+      event_type: 'access_method.failed_to_delete'
+
+      /**
+       * Date and time at which the event occurred.
+       */
+      occurred_at: string
+
+      /**
+       * ID of the workspace associated with the event.
+       */
+      workspace_id: string
+    }
+  | {
+      /**
        * ID of the access system.
        */
       acs_system_id: string
@@ -5891,6 +5933,22 @@ export type SeamEvent =
        */
       action_attempt_id?: string | undefined
       /**
+       * Labels describing how the lock was locked, based on what the provider reports. They can name the physical control used for a `manual` lock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` locks.
+       */
+      actuation_labels?:
+        | Array<
+            | 'thumbturn'
+            | 'inside_button'
+            | 'keypad_lock_button'
+            | 'mechanical_key'
+            | 'interior_handle'
+            | 'exterior_handle'
+            | 'request_to_exit'
+            | 'inside'
+            | 'outside'
+          >
+        | undefined
+      /**
        * Code (PIN) that was used to lock the device, if known. Taken from the matched managed or unmanaged access code, or from the code reported by the provider when no access code matched.
        */
       code?: string | undefined
@@ -5977,6 +6035,22 @@ export type SeamEvent =
        * ID of the Seam action attempt that triggered this unlock. Present only when the unlock was initiated through Seam (via an `UNLOCK_DOOR` action attempt).
        */
       action_attempt_id?: string | undefined
+      /**
+       * Labels describing how the lock was unlocked, based on what the provider reports. They can name the physical control used for a `manual` unlock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` unlocks.
+       */
+      actuation_labels?:
+        | Array<
+            | 'thumbturn'
+            | 'inside_button'
+            | 'keypad_lock_button'
+            | 'mechanical_key'
+            | 'interior_handle'
+            | 'exterior_handle'
+            | 'request_to_exit'
+            | 'inside'
+            | 'outside'
+          >
+        | undefined
       /**
        * Code (PIN) that was used to unlock the affected device, if known. Taken from the matched managed or unmanaged access code, or from the code reported by the provider when no access code matched.
        */
@@ -6128,6 +6202,10 @@ export type SeamEvent =
       workspace_id: string
     }
   | {
+      /**
+       * ID of the Seam action attempt that failed because the lock jammed. Present only when the jam was reported in response to a `LOCK_DOOR` or `UNLOCK_DOOR` action attempt.
+       */
+      action_attempt_id?: string | undefined
       /**
        * Custom metadata of the connected account, present when connected_account_id is provided.
        */

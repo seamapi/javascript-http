@@ -255,6 +255,7 @@ export type AcsSystem = {
     | 'hotek_site'
     | 'kisi_organization'
     | 'akiles_organization'
+    | 'hikvision_terminal'
     | undefined
   /**
    * Display name that corresponds to the brand-specific terminology for the [access control system](https://www.seam.co/docs/low-level-apis/access-systems) type.
