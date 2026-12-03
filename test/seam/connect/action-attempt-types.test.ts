@@ -2,7 +2,10 @@ import test from 'ava'
 
 import type {
   ActionAttempt,
+  ActionAttemptsListParameters,
   FailedActionAttempt,
+  SeamHttp,
+  SeamHttpEndpoints,
   SucceededActionAttempt,
 } from '@seamapi/http/connect'
 
@@ -12,6 +15,33 @@ import {
 } from 'lib/resolve-action-attempt.js'
 
 const expectType = <Expected>(_value: Expected): void => {}
+
+test('action attempt list filters exclude the unreleased weekly program action', (t) => {
+  type NamedFilter = NonNullable<
+    NonNullable<
+      Parameters<SeamHttp['actionAttempts']['list']>[0]
+    >['action_types']
+  >[number]
+  type PathFilter = NonNullable<
+    NonNullable<
+      Parameters<SeamHttpEndpoints['/action_attempts/list']>[0]
+    >['action_types']
+  >[number]
+  type ExportedFilter = NonNullable<
+    ActionAttemptsListParameters['action_types']
+  >[number]
+
+  expectType<
+    'SET_THERMOSTAT_WEEKLY_PROGRAM' extends
+      NamedFilter | PathFilter | ExportedFilter
+      ? true
+      : false
+  >(false)
+  expectType<NamedFilter & PathFilter & ExportedFilter>(
+    'PUSH_THERMOSTAT_PROGRAMS',
+  )
+  t.pass()
+})
 
 type LockDoorActionAttempt = Extract<
   ActionAttempt,
