@@ -11,10 +11,9 @@ JavaScript HTTP client for the Seam API written in TypeScript.
 This is an official SDK for the Seam API.
 Please refer to the official [Seam Docs] to get started.
 
-Parts of this SDK are generated from always up-to-date type information
-provided by [@seamapi/types].
-This ensures all API methods, request shapes, and response shapes are
-accurate and fully typed.
+The SDK generates typed API methods, requests, and responses from a pinned
+version of [@seamapi/types]. The generator is configured to omit undocumented
+and end-of-life API features.
 
 The SDK contains minimal dependencies, is fully tree-shakeable,
 and optimized for use in both client and server applications.
@@ -592,8 +591,7 @@ This API is used internally and is not directly supported.
 
 #### Alternative endpoint path interface
 
-The `SeamHttpEndpoints` class offers an alternative path-based interface to every API endpoint.
-Each endpoint is exposed as simple property that returns the corresponding method from `SeamHttp`.
+The `SeamHttpEndpoints` class provides path-based access to the endpoint methods on `SeamHttp`.
 
 ```ts
 import { SeamHttpEndpoints } from '@seamapi/http'
