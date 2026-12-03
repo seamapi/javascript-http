@@ -43,6 +43,23 @@ export const http = (files: Metalsmith.Files, metalsmith: Metalsmith): void => {
   const metadata = metalsmith.metadata() as Metadata
   const { blueprint } = metadata
 
+  const weeklyProgramAction = 'SET_THERMOSTAT_WEEKLY_PROGRAM'
+  const actionTypes = blueprint.routes
+    .find(({ path }) => path === '/action_attempts')
+    ?.endpoints.find(({ path }) => path === '/action_attempts/list')
+    ?.request.parameters.find(({ name }) => name === 'action_types')
+  if (
+    actionTypes?.format === 'list' &&
+    actionTypes.itemFormat === 'enum' &&
+    !blueprint.actionAttempts.some(
+      ({ actionAttemptType }) => actionAttemptType === weeklyProgramAction,
+    )
+  ) {
+    actionTypes.itemEnumValues = actionTypes.itemEnumValues.filter(
+      ({ name }) => name !== weeklyProgramAction,
+    )
+  }
+
   const routes = blueprint.routes
     .filter((route) =>
       route.endpoints.some((endpoint) =>
