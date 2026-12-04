@@ -6129,6 +6129,10 @@ export type SeamEvent =
     }
   | {
       /**
+       * ID of the Seam action attempt that failed because the lock jammed. Present only when the jam was reported in response to a `LOCK_DOOR` or `UNLOCK_DOOR` action attempt.
+       */
+      action_attempt_id?: string | undefined
+      /**
        * Custom metadata of the connected account, present when connected_account_id is provided.
        */
       connected_account_custom_metadata?:
