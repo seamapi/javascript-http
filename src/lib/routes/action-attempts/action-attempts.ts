@@ -254,6 +254,7 @@ export type ActionAttemptsListParameters = {
         | 'SIMULATE_KEYPAD_CODE_ENTRY'
         | 'SIMULATE_MANUAL_LOCK_VIA_KEYPAD'
         | 'PUSH_THERMOSTAT_PROGRAMS'
+        | 'SET_THERMOSTAT_WEEKLY_PROGRAM'
         | 'CONFIGURE_AUTO_LOCK'
         | 'CONVERT_ACCESS_CODE_TO_MANAGED'
         | 'SET_SPEAKER_VOLUME'
