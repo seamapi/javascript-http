@@ -407,9 +407,13 @@ export class SeamHttpAccessCodes {
 
 export type AccessCodesCreateParameters = {
   /**
-   * Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.
+   * @deprecated Use `allow_external_modifications` instead.
    */
   allow_external_modification?: boolean | undefined
+  /**
+   * Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`.
+   */
+  allow_external_modifications?: boolean | undefined
 
   attempt_for_offline_device?: boolean | undefined
   /**
@@ -430,7 +434,7 @@ export type AccessCodesCreateParameters = {
    */
   ends_at?: string | undefined
   /**
-   * Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.
+   * @deprecated Use `allow_external_modifications` instead.
    */
   is_external_modification_allowed?: boolean | undefined
   /**
@@ -487,9 +491,13 @@ export interface AccessCodesCreateOptions {}
 
 export type AccessCodesCreateMultipleParameters = {
   /**
-   * Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.
+   * @deprecated Use `allow_external_modifications` instead.
    */
   allow_external_modification?: boolean | undefined
+  /**
+   * Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`.
+   */
+  allow_external_modifications?: boolean | undefined
 
   attempt_for_offline_device?: boolean | undefined
   /**
@@ -511,7 +519,7 @@ export type AccessCodesCreateMultipleParameters = {
    */
   ends_at?: string | undefined
   /**
-   * Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.
+   * @deprecated Use `allow_external_modifications` instead.
    */
   is_external_modification_allowed?: boolean | undefined
   /**
@@ -741,9 +749,13 @@ export type AccessCodesUpdateParameters = {
   access_code_id: string
 
   /**
-   * Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.
+   * @deprecated Use `allow_external_modifications` instead.
    */
   allow_external_modification?: boolean | undefined
+  /**
+   * Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`.
+   */
+  allow_external_modifications?: boolean | undefined
 
   attempt_for_offline_device?: boolean | undefined
   /**
@@ -759,7 +771,7 @@ export type AccessCodesUpdateParameters = {
    */
   ends_at?: string | undefined
   /**
-   * Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.
+   * @deprecated Use `allow_external_modifications` instead.
    */
   is_external_modification_allowed?: boolean | undefined
   /**

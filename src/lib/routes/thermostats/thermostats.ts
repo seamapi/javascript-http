@@ -807,6 +807,7 @@ export type ThermostatsListParameters = {
     | 'sensibo_thermostat'
     | 'cielo_thermostat'
     | 'honeywell_tcc_thermostat'
+    | 'nexia_thermostat'
     | 'smartthings_thermostat'
     | undefined
   /**
@@ -822,6 +823,7 @@ export type ThermostatsListParameters = {
         | 'sensibo_thermostat'
         | 'cielo_thermostat'
         | 'honeywell_tcc_thermostat'
+        | 'nexia_thermostat'
         | 'smartthings_thermostat'
       >
     | undefined
@@ -829,9 +831,12 @@ export type ThermostatsListParameters = {
    * Manufacturer by which you want to filter thermostat devices.
    */
   manufacturer?:
+    | 'trane'
+    | 'american_standard'
     | 'ecobee'
     | 'honeywell_resideo'
     | 'honeywell_tcc'
+    | 'nexia'
     | 'cielo'
     | 'nest'
     | 'sensi'

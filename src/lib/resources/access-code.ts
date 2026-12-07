@@ -21,6 +21,11 @@ export type AccessCode = {
   access_code_id: string
 
   /**
+   * Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed.
+   */
+  allow_external_modifications: boolean
+
+  /**
    * Code used for access. Typically, a numeric or alphanumeric string.
    */
   code: string | null
@@ -225,7 +230,7 @@ export type AccessCode = {
         /**
          * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
          */
-        error_code: 'conflicting_external_modification'
+        error_code: 'conflicting_external_modifications'
 
         /**
          * Indicates that this is an access code error.
@@ -704,10 +709,9 @@ export type AccessCode = {
   is_backup_access_code_available: boolean
 
   /**
-   * Indicates whether changes to the access code from external sources are permitted.
+   * @deprecated Use `allow_external_modifications` instead.
    */
-  is_external_modification_allowed: boolean
-
+  is_external_modification_allowed?: boolean | undefined
   /**
    * Indicates whether Seam manages the access code.
    */

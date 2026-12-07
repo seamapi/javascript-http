@@ -130,6 +130,7 @@ export type DeviceProvider = {
     | 'four_suites'
     | 'dormakaba_oracode'
     | 'dormakaba_oracode_iho'
+    | 'dormakaba_lyazon'
     | 'pti'
     | 'wyze'
     | 'seam_passport'
@@ -138,6 +139,9 @@ export type DeviceProvider = {
     | 'tedee'
     | 'honeywell_resideo'
     | 'honeywell_tcc'
+    | 'nexia'
+    | 'trane_home'
+    | 'american_standard_home'
     | 'first_alert'
     | 'latch'
     | 'akiles'
@@ -176,6 +180,8 @@ export type DeviceProvider = {
     | 'sonos'
     | 'hayward_omnilogic'
     | 'jandy_iaqualink'
+    | 'pentair_intellicenter'
+    | 'hikvision'
     | 'tuya'
 
   /**

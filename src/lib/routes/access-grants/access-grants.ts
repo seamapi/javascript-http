@@ -406,6 +406,10 @@ export type AccessGrantsCreateParameters = {
    * ID of user identity for whom access is being granted.
    */
   user_identity_id?: string | undefined
+  /**
+   * Your key for the workflow this Access Grant belongs to, for example a guest stay and the cleaning and inspection visits that serve it. Access codes that Access Grants with the same `workflow_key` place on the same device use credits once, for Access Grants created within 30 days of the first one with that key. Access Grants created from reservations you push with `/customers/push_data` are billed by reservation and do not share credits with Access Grants created here.
+   */
+  workflow_key?: string | undefined
 }
 
 /**
