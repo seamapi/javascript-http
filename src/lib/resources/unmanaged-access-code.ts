@@ -231,7 +231,7 @@ export type UnmanagedAccessCode = {
         /**
          * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
          */
-        error_code: 'conflicting_external_modification'
+        error_code: 'conflicting_external_modifications'
 
         /**
          * Indicates that this is an access code error.

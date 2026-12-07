@@ -2329,6 +2329,10 @@ export type SeamEvent =
        */
       is_backup_code?: boolean | undefined
       /**
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       */
+      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      /**
        * Date and time at which the event occurred.
        */
       occurred_at: string
@@ -2371,6 +2375,10 @@ export type SeamEvent =
       event_type: 'access_method.revoked'
 
       /**
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       */
+      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      /**
        * Date and time at which the event occurred.
        */
       occurred_at: string
@@ -2412,6 +2420,10 @@ export type SeamEvent =
 
       event_type: 'access_method.card_encoding_required'
 
+      /**
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       */
+      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
       /**
        * Date and time at which the event occurred.
        */
@@ -2458,6 +2470,10 @@ export type SeamEvent =
        * IDs of the access codes that were still set on a device when the access method was deleted. Access may still be possible with these codes until Seam removes them from the device. Each access code keeps its own deletion lifecycle, so watch it for `access_code.deleted` or `access_code.failed_to_delete`. Only present when at least one access code was still set on a device.
        */
       failed_to_delete_access_code_ids?: Array<string> | undefined
+      /**
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       */
+      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
       /**
        * Date and time at which the event occurred.
        */
@@ -2509,6 +2525,10 @@ export type SeamEvent =
        */
       is_backup_code?: boolean | undefined
       /**
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       */
+      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      /**
        * Date and time at which the event occurred.
        */
       occurred_at: string
@@ -2550,6 +2570,10 @@ export type SeamEvent =
 
       event_type: 'access_method.created'
 
+      /**
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       */
+      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
       /**
        * Date and time at which the event occurred.
        */
@@ -2593,6 +2617,10 @@ export type SeamEvent =
       event_type: 'access_method.delay_in_issuing'
 
       /**
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       */
+      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      /**
        * Date and time at which the event occurred.
        */
       occurred_at: string
@@ -2634,6 +2662,56 @@ export type SeamEvent =
 
       event_type: 'access_method.failed_to_issue'
 
+      /**
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       */
+      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      /**
+       * Date and time at which the event occurred.
+       */
+      occurred_at: string
+
+      /**
+       * ID of the workspace associated with the event.
+       */
+      workspace_id: string
+    }
+  | {
+      /**
+       * IDs of the access grants associated with this access method.
+       */
+      access_grant_ids: Array<string>
+
+      /**
+       * Keys of the access grants associated with this access method (if present).
+       */
+      access_grant_keys?: Array<string> | undefined
+      /**
+       * ID of the affected access method.
+       */
+      access_method_id: string
+
+      /**
+       * Date and time at which the event was created.
+       */
+      created_at: string
+
+      /**
+       * Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+       */
+      event_description: string
+
+      /**
+       * ID of the event.
+       */
+      event_id: string
+
+      event_type: 'access_method.failed_to_delete'
+
+      /**
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       */
+      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
       /**
        * Date and time at which the event occurred.
        */
@@ -5891,6 +5969,22 @@ export type SeamEvent =
        */
       action_attempt_id?: string | undefined
       /**
+       * Labels describing how the lock was locked, based on what the provider reports. They can name the physical control used for a `manual` lock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` locks.
+       */
+      actuation_labels?:
+        | Array<
+            | 'thumbturn'
+            | 'inside_button'
+            | 'keypad_lock_button'
+            | 'mechanical_key'
+            | 'interior_handle'
+            | 'exterior_handle'
+            | 'request_to_exit'
+            | 'inside'
+            | 'outside'
+          >
+        | undefined
+      /**
        * Code (PIN) that was used to lock the device, if known. Taken from the matched managed or unmanaged access code, or from the code reported by the provider when no access code matched.
        */
       code?: string | undefined
@@ -5977,6 +6071,22 @@ export type SeamEvent =
        * ID of the Seam action attempt that triggered this unlock. Present only when the unlock was initiated through Seam (via an `UNLOCK_DOOR` action attempt).
        */
       action_attempt_id?: string | undefined
+      /**
+       * Labels describing how the lock was unlocked, based on what the provider reports. They can name the physical control used for a `manual` unlock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` unlocks.
+       */
+      actuation_labels?:
+        | Array<
+            | 'thumbturn'
+            | 'inside_button'
+            | 'keypad_lock_button'
+            | 'mechanical_key'
+            | 'interior_handle'
+            | 'exterior_handle'
+            | 'request_to_exit'
+            | 'inside'
+            | 'outside'
+          >
+        | undefined
       /**
        * Code (PIN) that was used to unlock the affected device, if known. Taken from the matched managed or unmanaged access code, or from the code reported by the provider when no access code matched.
        */

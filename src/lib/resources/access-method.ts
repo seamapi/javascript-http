@@ -79,6 +79,24 @@ export type AccessMethod = {
          * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
          */
         message: string
+      } /**
+     * Indicates that Seam has not removed this [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) from every device and access system in time after its access grant ended or the access method was deleted, so the recipient may still have access. This usually points to an offline or disconnected device. Seam keeps trying to remove it, and this error clears automatically once the access method is removed.
+     */
+    | {
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at: string
+
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: 'failed_to_delete'
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
       }
   >
 

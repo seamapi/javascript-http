@@ -215,6 +215,7 @@ export type Device = {
     | 'igloohome_lock'
     | 'four_suites_door'
     | 'dormakaba_oracode_door'
+    | 'dormakaba_lyazon_lock'
     | 'tedee_lock'
     | 'akiles_lock'
     | 'ultraloq_lock'
@@ -236,6 +237,7 @@ export type Device = {
     | 'sensibo_thermostat'
     | 'cielo_thermostat'
     | 'honeywell_tcc_thermostat'
+    | 'nexia_thermostat'
     | 'smartthings_thermostat'
     | 'ios_phone'
     | 'android_phone'
@@ -1146,6 +1148,53 @@ export type Device = {
             }
           | undefined
         /**
+         * Metadata for a dormakaba Lyazon device.
+         */
+        dormakaba_lyazon_metadata?:
+          | {
+              /**
+               * Whether the dormakaba Lyazon device has been commissioned.
+               */
+              commissioned?: boolean | undefined
+              /**
+               * Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`.
+               */
+              credential_operation_mode?: string | undefined
+              /**
+               * Device ID for a dormakaba Lyazon access device.
+               */
+              device_id?: string | undefined
+              /**
+               * Firmware version of the dormakaba Lyazon device.
+               */
+              firmware_version?: string | undefined
+              /**
+               * Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`.
+               */
+              model?: string | undefined
+              /**
+               * Name of the dormakaba Lyazon access device.
+               */
+              name?: string | undefined
+              /**
+               * Operation mode of the dormakaba Lyazon device, either `online` or `offline`.
+               */
+              operation_mode?: string | undefined
+              /**
+               * ID of the site that contains the dormakaba Lyazon device.
+               */
+              site_id?: string | undefined
+              /**
+               * Name of the site that contains the dormakaba Lyazon device.
+               */
+              site_name?: string | undefined
+              /**
+               * Wi-Fi signal strength state reported by the dormakaba Lyazon device.
+               */
+              wifi_rssi_state?: string | undefined
+            }
+          | undefined
+        /**
          * Metadata for a dormakaba Oracode Homeowner's Portal device.
          */
         dormakaba_oracode_iho_metadata?:
@@ -1332,29 +1381,6 @@ export type Device = {
                * Device ID for a Honeywell Resideo device.
                */
               honeywell_resideo_device_id?: string | undefined
-            }
-          | undefined
-        /**
-         * Metadata for a Honeywell Total Connect Comfort thermostat.
-         */
-        honeywell_tcc_metadata?:
-          | {
-              /**
-               * Device ID of the thermostat in Honeywell Total Connect Comfort.
-               */
-              device_id?: string | undefined
-              /**
-               * Name of the thermostat in Honeywell Total Connect Comfort.
-               */
-              device_name?: string | undefined
-              /**
-               * ID of the Honeywell Total Connect Comfort location that the thermostat belongs to.
-               */
-              location_id?: string | undefined
-              /**
-               * MAC address of the thermostat, as Honeywell Total Connect Comfort reports it.
-               */
-              mac_address?: string | undefined
             }
           | undefined
         /**
