@@ -1384,6 +1384,29 @@ export type Device = {
             }
           | undefined
         /**
+         * Metadata for a Honeywell Total Connect Comfort thermostat.
+         */
+        honeywell_tcc_metadata?:
+          | {
+              /**
+               * Device ID of the thermostat in Honeywell Total Connect Comfort.
+               */
+              device_id?: string | undefined
+              /**
+               * Name of the thermostat in Honeywell Total Connect Comfort.
+               */
+              device_name?: string | undefined
+              /**
+               * ID of the Honeywell Total Connect Comfort location that the thermostat belongs to.
+               */
+              location_id?: string | undefined
+              /**
+               * MAC address of the thermostat, as Honeywell Total Connect Comfort reports it.
+               */
+              mac_address?: string | undefined
+            }
+          | undefined
+        /**
          * Metadata for an igloo device.
          */
         igloo_metadata?:
