@@ -124,6 +124,9 @@
     "tar": "^8.0.2",
     "test-exclude": {
       "glob": "^14.0.8"
+    },
+    "typedoc": {
+      "minimatch": "^10.2.6"
     }
   }
 }
