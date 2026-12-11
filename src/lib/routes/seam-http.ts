@@ -48,6 +48,7 @@ import { SeamHttpLocks } from './locks/index.js'
 import { SeamHttpMedia } from './media/index.js'
 import { SeamHttpNoiseSensors } from './noise-sensors/index.js'
 import { SeamHttpPhones } from './phones/index.js'
+import { SeamHttpPools } from './pools/index.js'
 import { SeamHttpSpaces } from './spaces/index.js'
 import { SeamHttpThermostats } from './thermostats/index.js'
 import { SeamHttpUserIdentities } from './user-identities/index.js'
@@ -245,6 +246,10 @@ export class SeamHttp {
 
   get phones(): SeamHttpPhones {
     return SeamHttpPhones.fromClient(this.client, this.defaults)
+  }
+
+  get pools(): SeamHttpPools {
+    return SeamHttpPools.fromClient(this.client, this.defaults)
   }
 
   get spaces(): SeamHttpSpaces {

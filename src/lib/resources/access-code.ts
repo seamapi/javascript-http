@@ -307,6 +307,50 @@ export type AccessCode = {
          */
         message: string
       } /**
+     * Seam was unable to issue this access code before its start time, so the recipient may be unable to unlock the device. This usually points to a problem that needs attention, such as an offline or disconnected device. This error clears automatically if the access code is eventually issued.
+     */
+    | {
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at?: string | undefined
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: 'failed_to_issue'
+
+        /**
+         * Indicates that this is an access code error.
+         */
+        is_access_code_error: true
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      } /**
+     * Seam was unable to apply this access code's requested update to the device, so the code on the device does not match its requested state. Seam keeps retrying, and this error clears automatically once the update is applied.
+     */
+    | {
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at?: string | undefined
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: 'failed_to_update'
+
+        /**
+         * Indicates that this is an access code error.
+         */
+        is_access_code_error: true
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      } /**
      * Seam was unable to remove this access code from the device in time after it was deleted or its `ends_at` passed, so the recipient may still be able to unlock the device. Seam keeps trying to delete it, and this error clears automatically once the access code is no longer usable on the device.
      */
     | {
@@ -318,6 +362,28 @@ export type AccessCode = {
          * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
          */
         error_code: 'failed_to_delete'
+
+        /**
+         * Indicates that this is an access code error.
+         */
+        is_access_code_error: true
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      } /**
+     * Seam was unable to revert changes made outside Seam to this access code, which does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and this error clears automatically once the device matches.
+     */
+    | {
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at?: string | undefined
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: 'failed_to_revert_external_modifications'
 
         /**
          * Indicates that this is an access code error.
@@ -713,6 +779,11 @@ export type AccessCode = {
    */
   is_external_modification_allowed?: boolean | undefined
   /**
+   * Indicates whether the access code has been issued.
+   */
+  is_issued: boolean
+
+  /**
    * Indicates whether Seam manages the access code.
    */
   is_managed: true
@@ -729,10 +800,12 @@ export type AccessCode = {
 
   /**
    * Indicates whether the code is set on the device according to a preconfigured schedule.
+   * @deprecated Use `is_issued` instead.
    */
   is_scheduled_on_device?: boolean | undefined
   /**
    * Indicates whether the access code is waiting for a code assignment.
+   * @deprecated Check whether `code` is `null`. Use `pending_mutations` to track outstanding changes.
    */
   is_waiting_for_code_assignment?: boolean | undefined
   /**
@@ -944,8 +1017,7 @@ export type AccessCode = {
    * Current status of the access code within the operational lifecycle. Values are `setting`, a transitional phase that indicates that the code is being configured or activated; `set`, which indicates that the code is active and operational; `unset`, which indicates a deactivated or unused state, either before activation or after deliberate deactivation; `removing`, which indicates a transitional period in which the code is being deleted or made inactive; and `unknown`, which indicates an indeterminate state, due to reasons such as system errors or incomplete data, that highlights a potential need for system review or troubleshooting. See also [Lifecycle of Access Codes](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/lifecycle-of-access-codes).
    * @deprecated Use `display_status` to show a person the code's state. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`.
    */
-  status: 'setting' | 'set' | 'unset' | 'removing' | 'unknown'
-
+  status?: 'setting' | 'set' | 'unset' | 'removing' | 'unknown' | undefined
   /**
    * Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration.
    */
@@ -1064,6 +1136,23 @@ export type AccessCode = {
          * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
          */
         warning_code: 'delay_in_removing_from_device'
+      } /**
+     * Seam has not yet issued this access code, even though its start time is approaching, so access may not be ready when the recipient arrives. Seam is still attempting to issue it, and this warning clears automatically once issuance succeeds.
+     */
+    | {
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at?: string | undefined
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: 'delay_in_issuing'
       } /**
      * Third-party integration detected that may cause access codes to fail.
      */

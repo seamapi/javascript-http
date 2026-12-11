@@ -20,6 +20,10 @@ export type Device = {
    */
   can_configure_auto_lock?: boolean | undefined
   /**
+   * Indicates whether the device supports controlling its primary target temperature.
+   */
+  can_control_temperature?: boolean | undefined
+  /**
    * Indicates whether the thermostat supports cooling.
    */
   can_hvac_cool?: boolean | undefined
@@ -112,6 +116,10 @@ export type Device = {
     | 'pool'
   >
 
+  /**
+   * IDs of the child devices that belong to this device. Only present when the device has at least one child.
+   */
+  child_device_ids?: Array<string> | undefined
   /**
    * Carbon dioxide concentration in parts per million, if the device measures it.
    */
@@ -238,6 +246,7 @@ export type Device = {
     | 'cielo_thermostat'
     | 'honeywell_tcc_thermostat'
     | 'nexia_thermostat'
+    | 'mysa_thermostat'
     | 'smartthings_thermostat'
     | 'ios_phone'
     | 'android_phone'
@@ -245,9 +254,16 @@ export type Device = {
     | 'tapo_camera'
     | 'arlo_camera'
     | 'reolink_camera'
+    | 'hikvision_camera'
     | 'unifi_protect_camera'
     | 'sonos_speaker'
     | 'alertify_sensor'
+    | 'hayward_pool_controller'
+    | 'jandy_pool_controller'
+    | 'pentair_pool_controller'
+    | 'hayward_pool'
+    | 'jandy_pool'
+    | 'pentair_pool'
 
   /**
    * Display name of the device, defaults to nickname (if it is set) or `properties.appearance.name`, otherwise. Enables administrators and users to identify the device easily, especially when there are numerous devices.
@@ -660,6 +676,14 @@ export type Device = {
    */
   is_smoking_detected?: boolean | undefined
   /**
+   * Indicates whether the device represents spa water rather than pool water. Present only on pool and spa devices.
+   */
+  is_spa?: boolean | undefined
+  /**
+   * Indicates whether the water is circulating. Temperature readings are only live while it is circulating. Omitted if the controller does not report it.
+   */
+  is_water_circulating?: boolean | undefined
+  /**
    * Location information for the device.
    */
   location?:
@@ -767,6 +791,10 @@ export type Device = {
    * Noise level as a Noise Risk Score (NRS), if the device reports one.
    */
   noise_level_nrs?: number | undefined
+  /**
+   * ID of the parent device that this device belongs to, such as the pool controller of a pool or spa body of water. Omitted if the device does not have a parent.
+   */
+  parent_device_id?: string | undefined
   /**
    * Properties of the device.
    */
@@ -1369,6 +1397,48 @@ export type Device = {
             }
           | undefined
         /**
+         * Metadata for a Hayward OmniLogic pool controller, pool, or spa.
+         */
+        hayward_omnilogic_metadata?:
+          | {
+              /**
+               * Name of the controller, as set in the Hayward OmniLogic app.
+               */
+              backyard_name?: string | undefined
+              /**
+               * ID of the Hayward OmniLogic controller that the device belongs to.
+               */
+              msp_system_id?: string | undefined
+              /**
+               * ID of the pool or spa within its controller. Only present on a pool or spa.
+               */
+              system_id?: string | undefined
+              /**
+               * Name of the pool or spa, as set in the Hayward OmniLogic app. Only present on a pool or spa.
+               */
+              system_name?: string | undefined
+            }
+          | undefined
+        /**
+         * Metadata for a Hikvision camera.
+         */
+        hikvision_camera_metadata?:
+          | {
+              /**
+               * Device name configured on the camera.
+               */
+              device_name?: string | undefined
+              /**
+               * Firmware version reported by the camera.
+               */
+              firmware_version?: string | undefined
+              /**
+               * Model reported by the Hikvision camera.
+               */
+              model?: string | undefined
+            }
+          | undefined
+        /**
          * Metadata for a Honeywell Resideo device.
          */
         honeywell_resideo_metadata?:
@@ -1454,6 +1524,21 @@ export type Device = {
                * Keypad ID for an igloohome device.
                */
               keypad_id?: string | undefined
+            }
+          | undefined
+        /**
+         * Metadata for a Jandy iAquaLink pool controller, pool, or spa.
+         */
+        jandy_iaqualink_metadata?:
+          | {
+              /**
+               * Serial number of the Jandy iAquaLink controller that the device belongs to.
+               */
+              serial_number?: string | undefined
+              /**
+               * Name of the device: the controller's name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa.
+               */
+              system_name?: string | undefined
             }
           | undefined
         /**
@@ -1858,6 +1943,29 @@ export type Device = {
                * Static UTC offset of the Omnitec lock in milliseconds. Does not account for DST.
                */
               timezone_raw_offset_ms?: number | undefined
+            }
+          | undefined
+        /**
+         * Metadata for a Pentair IntelliCenter pool controller, pool, or spa.
+         */
+        pentair_intellicenter_metadata?:
+          | {
+              /**
+               * ID of the pool or spa within its installation. Only present on a pool or spa.
+               */
+              body_id?: string | undefined
+              /**
+               * Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa.
+               */
+              body_name?: string | undefined
+              /**
+               * ID of the Pentair IntelliCenter installation that the device belongs to.
+               */
+              installation_id?: string | undefined
+              /**
+               * Name of the installation, as set in the Pentair app.
+               */
+              installation_name?: string | undefined
             }
           | undefined
         /**
@@ -3031,6 +3139,10 @@ export type Device = {
    */
   relative_humidity?: number | undefined
   /**
+   * Salt level reported by the chlorinator, in parts per million. Omitted if the system has no salt chlorinator.
+   */
+  salt_ppm?: number | undefined
+  /**
    * IDs of the spaces the device is in.
    */
   space_ids: Array<string>
@@ -3043,6 +3155,26 @@ export type Device = {
    * Temperature in °F, if the device measures temperature.
    */
   temperature_fahrenheit?: number | undefined
+  /**
+   * Current setting of the device's primary temperature controller.
+   */
+  temperature_setting?:
+    | {
+        /**
+         * Operating mode requested from the device's primary temperature controller.
+         */
+        controller_mode: 'heat' | 'off'
+
+        /**
+         * Temperature to which the controller should heat, in °C. The controller can retain this value while it is off.
+         */
+        heating_set_point_celsius?: number | undefined
+        /**
+         * Temperature to which the controller should heat, in °F. The controller can retain this value while it is off.
+         */
+        heating_set_point_fahrenheit?: number | undefined
+      }
+    | undefined
   /**
    * Array of warnings associated with the device. Each warning object within the array contains two fields: `warning_code` and `message`. `warning_code` is a string that uniquely identifies the type of warning, enabling quick recognition and categorization of the issue. `message` provides a more detailed description of the warning, offering insights into the issue and potentially how to rectify it.
    */
@@ -3443,6 +3575,24 @@ export type Device = {
          * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
          */
         warning_code: 'hub_required_for_additional_capabilities'
+      } /**
+     * Indicates that a technician has put the pool controller in service mode. Schedules and remote changes will not run until it is switched back.
+     */
+    | {
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: 'service_mode'
       } /**
      * Indicates a provider-specific issue that may affect device functionality.
      */

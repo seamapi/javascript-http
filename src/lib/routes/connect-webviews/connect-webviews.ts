@@ -251,6 +251,28 @@ export class SeamHttpConnectWebviews {
       options,
     })
   }
+
+  /**
+   * Creates a new [Connect Webview](https://www.seam.co/docs/core-concepts/connect-webviews) that lets a user sign in again to the provider of an existing [connected account](https://www.seam.co/docs/core-concepts/connected-accounts), for example after the account was disconnected.
+   *
+   * The Connect Webview opens directly on the connected account's provider and is associated with the connected account's customer. When the user signs in to the same provider account, Seam reconnects the existing connected account instead of creating a new one.
+   */
+  reconnect(
+    parameters: ConnectWebviewsReconnectParameters,
+    options: ConnectWebviewsReconnectOptions = {},
+  ): ConnectWebviewsReconnectRequest {
+    return new SeamHttpRequest(this, {
+      pathname: '/connect_webviews/reconnect',
+      method: 'POST',
+      body: parameters,
+      parameters,
+      hasRequiredParameters: true,
+      requiredParameterNames: ['connected_account_id'],
+      atLeastOneParameterNames: [],
+      responseKey: 'connect_webview',
+      options,
+    })
+  }
 }
 
 export type ConnectWebviewsCreateParameters = {
@@ -269,7 +291,8 @@ export type ConnectWebviewsCreateParameters = {
       >
     | undefined
   /**
-   * Accepted device provider keys as an alternative to `provider_category`. Use this parameter to specify accepted providers explicitly. See [Customize the Brands to Display in Your Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews). To list all provider keys, use [`/devices/list_device_providers`](https://www.seam.co/docs/api/devices/list_device_providers) with no filters.
+   * Accepted device provider keys as an alternative to `provider_category`. Use this parameter to specify accepted providers explicitly. To list all provider keys, use [`/devices/list_device_providers`](https://www.seam.co/docs/api/devices/list_device_providers) with no filters.
+   * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.
    */
   accepted_providers?:
     | Array<
@@ -319,6 +342,7 @@ export type ConnectWebviewsCreateParameters = {
         | 'nexia'
         | 'trane_home'
         | 'american_standard_home'
+        | 'mysa'
         | 'first_alert'
         | 'latch'
         | 'akiles'
@@ -359,6 +383,7 @@ export type ConnectWebviewsCreateParameters = {
         | 'jandy_iaqualink'
         | 'pentair_intellicenter'
         | 'hikvision'
+        | 'hikvision_camera'
         | 'tuya'
         | 'hid_cm'
         | 'google_nest'
@@ -387,6 +412,7 @@ export type ConnectWebviewsCreateParameters = {
   customer_key?: string | undefined
   /**
    * List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.
+   * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.
    */
   excluded_providers?: Array<string> | undefined
   /**
@@ -400,6 +426,7 @@ export type ConnectWebviewsCreateParameters = {
     | 'noise_sensors'
     | 'access_control_systems'
     | 'cameras'
+    | 'pools'
     | 'connectors'
     | 'internal_beta'
     | undefined
@@ -496,3 +523,33 @@ export type ConnectWebviewsListRequest = SeamPaginatedRequest<
 >
 
 export interface ConnectWebviewsListOptions {}
+
+export type ConnectWebviewsReconnectParameters = {
+  /**
+   * ID of the connected account that you want to reconnect.
+   */
+  connected_account_id: string
+
+  /**
+   * Alternative URL that you want to redirect the user to on an error. If you do not set this parameter, the Connect Webview falls back to the `custom_redirect_url`.
+   */
+  custom_redirect_failure_url?: string | undefined
+  /**
+   * URL that you want to redirect the user to after the provider login is complete.
+   */
+  custom_redirect_url?: string | undefined
+}
+
+/**
+ * @deprecated Use ConnectWebviewsReconnectRequest instead.
+ */
+export type ConnectWebviewsReconnectResponse = {
+  connect_webview: ConnectWebview
+}
+
+export type ConnectWebviewsReconnectRequest = SeamHttpRequest<
+  ConnectWebviewsReconnectResponse,
+  'connect_webview'
+>
+
+export interface ConnectWebviewsReconnectOptions {}

@@ -808,6 +808,7 @@ export type ThermostatsListParameters = {
     | 'cielo_thermostat'
     | 'honeywell_tcc_thermostat'
     | 'nexia_thermostat'
+    | 'mysa_thermostat'
     | 'smartthings_thermostat'
     | undefined
   /**
@@ -824,6 +825,7 @@ export type ThermostatsListParameters = {
         | 'cielo_thermostat'
         | 'honeywell_tcc_thermostat'
         | 'nexia_thermostat'
+        | 'mysa_thermostat'
         | 'smartthings_thermostat'
       >
     | undefined
@@ -837,6 +839,7 @@ export type ThermostatsListParameters = {
     | 'honeywell_resideo'
     | 'honeywell_tcc'
     | 'nexia'
+    | 'mysa'
     | 'cielo'
     | 'nest'
     | 'sensi'
