@@ -963,6 +963,797 @@ export type SeamEvent =
     }
   | {
       /**
+       * ID of the affected access code.
+       */
+      access_code_id: string
+
+      /**
+       * Code for the affected access code.
+       */
+      code: string
+
+      /**
+       * Custom metadata of the connected account, present when connected_account_id is provided.
+       */
+      connected_account_custom_metadata?:
+        Record<string, string | boolean> | undefined
+      /**
+       * ID of the connected account associated with the affected access code.
+       */
+      connected_account_id: string
+
+      /**
+       * Date and time at which the event was created.
+       */
+      created_at: string
+
+      /**
+       * Custom metadata of the device, present when device_id is provided.
+       */
+      device_custom_metadata?: Record<string, string | boolean> | undefined
+      /**
+       * ID of the device associated with the affected access code.
+       */
+      device_id: string
+
+      /**
+       * Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+       */
+      event_description: string
+
+      /**
+       * ID of the event.
+       */
+      event_id: string
+
+      event_type: 'access_code.issued'
+
+      /**
+       * Date and time at which the event occurred.
+       */
+      occurred_at: string
+
+      /**
+       * ID of the workspace associated with the event.
+       */
+      workspace_id: string
+    }
+  | {
+      /**
+       * Errors associated with the access code.
+       */
+      access_code_errors: Array<{
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at: string
+
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: string
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      }>
+
+      /**
+       * ID of the affected access code.
+       */
+      access_code_id: string
+
+      /**
+       * Warnings associated with the access code.
+       */
+      access_code_warnings: Array<{
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: string
+      }>
+
+      /**
+       * Custom metadata of the connected account, present when connected_account_id is provided.
+       */
+      connected_account_custom_metadata?:
+        Record<string, string | boolean> | undefined
+      /**
+       * Errors associated with the connected account.
+       */
+      connected_account_errors: Array<{
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at: string
+
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: string
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      }>
+
+      /**
+       * ID of the connected account associated with the affected access code.
+       */
+      connected_account_id: string
+
+      /**
+       * Warnings associated with the connected account.
+       */
+      connected_account_warnings: Array<{
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: string
+      }>
+
+      /**
+       * Date and time at which the event was created.
+       */
+      created_at: string
+
+      /**
+       * Custom metadata of the device, present when device_id is provided.
+       */
+      device_custom_metadata?: Record<string, string | boolean> | undefined
+      /**
+       * Errors associated with the device.
+       */
+      device_errors: Array<{
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at: string
+
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: string
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      }>
+
+      /**
+       * ID of the device associated with the affected access code.
+       */
+      device_id: string
+
+      /**
+       * Warnings associated with the device.
+       */
+      device_warnings: Array<{
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: string
+      }>
+
+      /**
+       * Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+       */
+      event_description: string
+
+      /**
+       * ID of the event.
+       */
+      event_id: string
+
+      event_type: 'access_code.delay_in_issuing'
+
+      /**
+       * Date and time at which the event occurred.
+       */
+      occurred_at: string
+
+      /**
+       * ID of the workspace associated with the event.
+       */
+      workspace_id: string
+    }
+  | {
+      /**
+       * Errors associated with the access code.
+       */
+      access_code_errors: Array<{
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at: string
+
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: string
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      }>
+
+      /**
+       * ID of the affected access code.
+       */
+      access_code_id: string
+
+      /**
+       * Warnings associated with the access code.
+       */
+      access_code_warnings: Array<{
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: string
+      }>
+
+      /**
+       * Custom metadata of the connected account, present when connected_account_id is provided.
+       */
+      connected_account_custom_metadata?:
+        Record<string, string | boolean> | undefined
+      /**
+       * Errors associated with the connected account.
+       */
+      connected_account_errors: Array<{
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at: string
+
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: string
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      }>
+
+      /**
+       * ID of the connected account associated with the affected access code.
+       */
+      connected_account_id: string
+
+      /**
+       * Warnings associated with the connected account.
+       */
+      connected_account_warnings: Array<{
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: string
+      }>
+
+      /**
+       * Date and time at which the event was created.
+       */
+      created_at: string
+
+      /**
+       * Custom metadata of the device, present when device_id is provided.
+       */
+      device_custom_metadata?: Record<string, string | boolean> | undefined
+      /**
+       * Errors associated with the device.
+       */
+      device_errors: Array<{
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at: string
+
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: string
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      }>
+
+      /**
+       * ID of the device associated with the affected access code.
+       */
+      device_id: string
+
+      /**
+       * Warnings associated with the device.
+       */
+      device_warnings: Array<{
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: string
+      }>
+
+      /**
+       * Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+       */
+      event_description: string
+
+      /**
+       * ID of the event.
+       */
+      event_id: string
+
+      event_type: 'access_code.failed_to_issue'
+
+      /**
+       * Date and time at which the event occurred.
+       */
+      occurred_at: string
+
+      /**
+       * ID of the workspace associated with the event.
+       */
+      workspace_id: string
+    }
+  | {
+      /**
+       * Errors associated with the access code.
+       */
+      access_code_errors: Array<{
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at: string
+
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: string
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      }>
+
+      /**
+       * ID of the affected access code.
+       */
+      access_code_id: string
+
+      /**
+       * Warnings associated with the access code.
+       */
+      access_code_warnings: Array<{
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: string
+      }>
+
+      /**
+       * Custom metadata of the connected account, present when connected_account_id is provided.
+       */
+      connected_account_custom_metadata?:
+        Record<string, string | boolean> | undefined
+      /**
+       * Errors associated with the connected account.
+       */
+      connected_account_errors: Array<{
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at: string
+
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: string
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      }>
+
+      /**
+       * ID of the connected account associated with the affected access code.
+       */
+      connected_account_id: string
+
+      /**
+       * Warnings associated with the connected account.
+       */
+      connected_account_warnings: Array<{
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: string
+      }>
+
+      /**
+       * Date and time at which the event was created.
+       */
+      created_at: string
+
+      /**
+       * Custom metadata of the device, present when device_id is provided.
+       */
+      device_custom_metadata?: Record<string, string | boolean> | undefined
+      /**
+       * Errors associated with the device.
+       */
+      device_errors: Array<{
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at: string
+
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: string
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      }>
+
+      /**
+       * ID of the device associated with the affected access code.
+       */
+      device_id: string
+
+      /**
+       * Warnings associated with the device.
+       */
+      device_warnings: Array<{
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: string
+      }>
+
+      /**
+       * Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+       */
+      event_description: string
+
+      /**
+       * ID of the event.
+       */
+      event_id: string
+
+      event_type: 'access_code.failed_to_update'
+
+      /**
+       * Date and time at which the event occurred.
+       */
+      occurred_at: string
+
+      /**
+       * ID of the workspace associated with the event.
+       */
+      workspace_id: string
+    }
+  | {
+      /**
+       * Errors associated with the access code.
+       */
+      access_code_errors: Array<{
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at: string
+
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: string
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      }>
+
+      /**
+       * ID of the affected access code.
+       */
+      access_code_id: string
+
+      /**
+       * Warnings associated with the access code.
+       */
+      access_code_warnings: Array<{
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: string
+      }>
+
+      /**
+       * Custom metadata of the connected account, present when connected_account_id is provided.
+       */
+      connected_account_custom_metadata?:
+        Record<string, string | boolean> | undefined
+      /**
+       * Errors associated with the connected account.
+       */
+      connected_account_errors: Array<{
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at: string
+
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: string
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      }>
+
+      /**
+       * ID of the connected account associated with the affected access code.
+       */
+      connected_account_id: string
+
+      /**
+       * Warnings associated with the connected account.
+       */
+      connected_account_warnings: Array<{
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: string
+      }>
+
+      /**
+       * Date and time at which the event was created.
+       */
+      created_at: string
+
+      /**
+       * Custom metadata of the device, present when device_id is provided.
+       */
+      device_custom_metadata?: Record<string, string | boolean> | undefined
+      /**
+       * Errors associated with the device.
+       */
+      device_errors: Array<{
+        /**
+         * Date and time at which Seam created the error.
+         */
+        created_at: string
+
+        /**
+         * Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+         */
+        error_code: string
+
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+      }>
+
+      /**
+       * ID of the device associated with the affected access code.
+       */
+      device_id: string
+
+      /**
+       * Warnings associated with the device.
+       */
+      device_warnings: Array<{
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: string
+      }>
+
+      /**
+       * Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+       */
+      event_description: string
+
+      /**
+       * ID of the event.
+       */
+      event_id: string
+
+      event_type: 'access_code.failed_to_revert_external_modifications'
+
+      /**
+       * Indicates whether the access code was deactivated outside Seam. The code is still on the device but was disabled or suspended.
+       */
+      is_access_code_deactivated_externally?: boolean | undefined
+      /**
+       * Indicates whether the access code was removed from the device outside Seam.
+       */
+      is_access_code_deleted_externally?: boolean | undefined
+      /**
+       * Values Seam set for the properties that were changed outside Seam. These are the values that should be on the device.
+       */
+      modified_from?:
+        | {
+            /**
+             * PIN code.
+             */
+            code?: string | null | undefined
+            /**
+             * End time.
+             */
+            ends_at?: string | null | undefined
+            /**
+             * Start time.
+             */
+            starts_at?: string | null | undefined
+          }
+        | undefined
+      /**
+       * Values found on the device for the properties that were changed outside Seam.
+       */
+      modified_to?:
+        | {
+            /**
+             * PIN code.
+             */
+            code?: string | null | undefined
+            /**
+             * End time.
+             */
+            ends_at?: string | null | undefined
+            /**
+             * Start time.
+             */
+            starts_at?: string | null | undefined
+          }
+        | undefined
+      /**
+       * Date and time at which the event occurred.
+       */
+      occurred_at: string
+
+      /**
+       * ID of the workspace associated with the event.
+       */
+      workspace_id: string
+    }
+  | {
+      /**
        * Errors associated with the access code.
        */
       access_code_errors: Array<{
@@ -6991,6 +7782,140 @@ export type SeamEvent =
        */
       customer_key?: string | undefined
       /**
+       * Desired water temperature, in °C, defined by the heating set point of the affected pool or spa.
+       */
+      desired_temperature_celsius: number
+
+      /**
+       * Desired water temperature, in °F, defined by the heating set point of the affected pool or spa.
+       */
+      desired_temperature_fahrenheit: number
+
+      /**
+       * Custom metadata of the device, present when device_id is provided.
+       */
+      device_custom_metadata?: Record<string, string | boolean> | undefined
+      /**
+       * ID of the affected device.
+       */
+      device_id: string
+
+      /**
+       * Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+       */
+      event_description: string
+
+      /**
+       * ID of the event.
+       */
+      event_id: string
+
+      event_type: 'pool.temperature_reached_set_point'
+
+      /**
+       * Date and time at which the event occurred.
+       */
+      occurred_at: string
+
+      /**
+       * Water temperature, in °C, reported by the affected pool or spa.
+       */
+      temperature_celsius: number
+
+      /**
+       * Water temperature, in °F, reported by the affected pool or spa.
+       */
+      temperature_fahrenheit: number
+
+      /**
+       * ID of the workspace associated with the event.
+       */
+      workspace_id: string
+    }
+  | {
+      /**
+       * Custom metadata of the connected account, present when connected_account_id is provided.
+       */
+      connected_account_custom_metadata?:
+        Record<string, string | boolean> | undefined
+      /**
+       * ID of the connected account associated with the event.
+       */
+      connected_account_id: string
+
+      /**
+       * New heating mode of the affected pool or spa. Present only if the mode changed.
+       */
+      controller_mode?: 'heat' | 'off' | undefined
+      /**
+       * Date and time at which the event was created.
+       */
+      created_at: string
+
+      /**
+       * The customer key associated with the device, if any.
+       */
+      customer_key?: string | undefined
+      /**
+       * Custom metadata of the device, present when device_id is provided.
+       */
+      device_custom_metadata?: Record<string, string | boolean> | undefined
+      /**
+       * ID of the affected device.
+       */
+      device_id: string
+
+      /**
+       * Human-readable description of the event. Persisted when the event is created (so the creating code, including a provider, can supply a tailored description) and otherwise derived from the event.
+       */
+      event_description: string
+
+      /**
+       * ID of the event.
+       */
+      event_id: string
+
+      event_type: 'pool.manually_adjusted'
+
+      /**
+       * New heating set point, in °C, of the affected pool or spa. Present only if the set point changed.
+       */
+      heating_set_point_celsius?: number | undefined
+      /**
+       * New heating set point, in °F, of the affected pool or spa. Present only if the set point changed.
+       */
+      heating_set_point_fahrenheit?: number | undefined
+      /**
+       * Date and time at which the event occurred.
+       */
+      occurred_at: string
+
+      /**
+       * ID of the workspace associated with the event.
+       */
+      workspace_id: string
+    }
+  | {
+      /**
+       * Custom metadata of the connected account, present when connected_account_id is provided.
+       */
+      connected_account_custom_metadata?:
+        Record<string, string | boolean> | undefined
+      /**
+       * ID of the connected account associated with the event.
+       */
+      connected_account_id: string
+
+      /**
+       * Date and time at which the event was created.
+       */
+      created_at: string
+
+      /**
+       * The customer key associated with the device, if any.
+       */
+      customer_key?: string | undefined
+      /**
        * Custom metadata of the device, present when device_id is provided.
        */
       device_custom_metadata?: Record<string, string | boolean> | undefined
@@ -7047,6 +7972,10 @@ export type SeamEvent =
        */
       customer_key?: string | undefined
       /**
+       * Unique objects detected by the camera. Omitted when no recognized object type was detected.
+       */
+      detected_objects?: Array<'human' | 'vehicle' | 'package'> | undefined
+      /**
        * Custom metadata of the device, present when device_id is provided.
        */
       device_custom_metadata?: Record<string, string | boolean> | undefined
@@ -7079,10 +8008,6 @@ export type SeamEvent =
        * IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one.
        */
       media_ids?: Array<string> | undefined
-      /**
-       * Sub-type of motion detected, if available.
-       */
-      motion_sub_type?: 'human' | 'vehicle' | 'package' | 'other' | undefined
       /**
        * Date and time at which the event occurred.
        */

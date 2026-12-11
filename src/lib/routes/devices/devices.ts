@@ -389,6 +389,7 @@ export type DevicesListParameters = {
     | 'cielo_thermostat'
     | 'honeywell_tcc_thermostat'
     | 'nexia_thermostat'
+    | 'mysa_thermostat'
     | 'smartthings_thermostat'
     | 'ios_phone'
     | 'android_phone'
@@ -396,9 +397,16 @@ export type DevicesListParameters = {
     | 'tapo_camera'
     | 'arlo_camera'
     | 'reolink_camera'
+    | 'hikvision_camera'
     | 'unifi_protect_camera'
     | 'sonos_speaker'
     | 'alertify_sensor'
+    | 'hayward_pool_controller'
+    | 'jandy_pool_controller'
+    | 'pentair_pool_controller'
+    | 'hayward_pool'
+    | 'jandy_pool'
+    | 'pentair_pool'
     | undefined
   /**
    * Array of device types for which you want to list devices.
@@ -454,6 +462,7 @@ export type DevicesListParameters = {
         | 'cielo_thermostat'
         | 'honeywell_tcc_thermostat'
         | 'nexia_thermostat'
+        | 'mysa_thermostat'
         | 'smartthings_thermostat'
         | 'ios_phone'
         | 'android_phone'
@@ -461,9 +470,16 @@ export type DevicesListParameters = {
         | 'tapo_camera'
         | 'arlo_camera'
         | 'reolink_camera'
+        | 'hikvision_camera'
         | 'unifi_protect_camera'
         | 'sonos_speaker'
         | 'alertify_sensor'
+        | 'hayward_pool_controller'
+        | 'jandy_pool_controller'
+        | 'pentair_pool_controller'
+        | 'hayward_pool'
+        | 'jandy_pool'
+        | 'pentair_pool'
       >
     | undefined
   /**
@@ -494,6 +510,7 @@ export type DevicesListParameters = {
         | 'ttlock_weak_gateway_signal'
         | 'power_saving_mode'
         | 'temperature_threshold_exceeded'
+        | 'weekly_program_not_confirmed'
         | 'device_communication_degraded'
         | 'scheduled_maintenance_window'
         | 'salto_ks_office_mode'
@@ -570,6 +587,7 @@ export type DevicesListParameters = {
     | 'honeywell_resideo'
     | 'honeywell_tcc'
     | 'nexia'
+    | 'mysa'
     | 'keynest'
     | 'korelock'
     | 'lockly'
@@ -604,6 +622,7 @@ export type DevicesListParameters = {
     | 'jandy_iaqualink'
     | 'pentair_intellicenter'
     | 'hikvision'
+    | 'hikvision_camera'
     | 'tuya'
     | undefined
   /**
@@ -648,6 +667,7 @@ export type DevicesListDeviceProvidersParameters = {
     | 'noise_sensors'
     | 'access_control_systems'
     | 'cameras'
+    | 'pools'
     | 'connectors'
     | undefined
 }

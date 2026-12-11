@@ -13,6 +13,10 @@ export type DeviceProvider = {
    */
   can_configure_auto_lock?: boolean | undefined
   /**
+   * Indicates whether the device supports controlling its primary target temperature.
+   */
+  can_control_temperature?: boolean | undefined
+  /**
    * Indicates whether the thermostat supports cooling.
    */
   can_hvac_cool?: boolean | undefined
@@ -142,6 +146,7 @@ export type DeviceProvider = {
     | 'nexia'
     | 'trane_home'
     | 'american_standard_home'
+    | 'mysa'
     | 'first_alert'
     | 'latch'
     | 'akiles'
@@ -182,6 +187,7 @@ export type DeviceProvider = {
     | 'jandy_iaqualink'
     | 'pentair_intellicenter'
     | 'hikvision'
+    | 'hikvision_camera'
     | 'tuya'
 
   /**
@@ -205,6 +211,7 @@ export type DeviceProvider = {
     | 'noise_sensors'
     | 'access_control_systems'
     | 'cameras'
+    | 'pools'
     | 'connectors'
   >
 }

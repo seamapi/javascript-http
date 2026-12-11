@@ -368,6 +368,9 @@ import {
   type ConnectWebviewsListOptions,
   type ConnectWebviewsListParameters,
   type ConnectWebviewsListRequest,
+  type ConnectWebviewsReconnectOptions,
+  type ConnectWebviewsReconnectParameters,
+  type ConnectWebviewsReconnectRequest,
   SeamHttpConnectWebviews,
 } from './connect-webviews/index.js'
 import {
@@ -559,6 +562,18 @@ import {
   type PhonesSimulateCreateSandboxPhoneRequest,
   SeamHttpPhonesSimulate,
 } from './phones/simulate/index.js'
+import {
+  type PoolsHeatOptions,
+  type PoolsHeatParameters,
+  type PoolsHeatRequest,
+  type PoolsListOptions,
+  type PoolsListParameters,
+  type PoolsListRequest,
+  type PoolsTurnOffOptions,
+  type PoolsTurnOffParameters,
+  type PoolsTurnOffRequest,
+  SeamHttpPools,
+} from './pools/index.js'
 import {
   SeamHttpSpaces,
   type SpacesAddAcsEntrancesOptions,
@@ -1366,7 +1381,7 @@ export class SeamHttpEndpoints {
   }
 
   /**
-   * Assigns a pre-registered card credential, identified by `card_number`, to a card-mode access method. Use this endpoint for access systems that use pre-registered cards, where a physical card must be associated with an access method before it can be used for access. Assigning a card credential also triggers issuance of the access method.
+   * Assigns a card, identified by `card_number`, to a card-mode access method. On access systems that use pre-registered cards, the card must already be registered on the access system. On access systems that accept any card number, Seam records the number on the access system for the access method's card. Assigning a card credential also triggers issuance of the access method.
    */
   get '/access_methods/assign_card'(): (
     parameters: AccessMethodsAssignCardParameters,
@@ -2288,6 +2303,8 @@ export class SeamHttpEndpoints {
    * Exchanges a WebRTC SDP offer for an SDP answer that starts streaming video from the camera, for a live view session that you created using `/cameras/live_views/create`.
    *
    * Camera live view is in public beta and enabled by default in production and sandbox workspaces. Authenticate with the client session token used to create the live view session.
+   *
+   * Returns a 422 error when the camera's media settings prevent browser playback. Retrying does not help until the camera's settings change. The error type is `camera_has_no_supported_video_codec` when the camera has no H.264 video stream, or `camera_audio_codec_unsupported` when you requested audio and the camera's audio codec cannot be played in a browser. In the second case, you can create a new live view session without audio.
    */
   get '/cameras/live_views/offer'(): (
     parameters: CamerasLiveViewsOfferParameters,
@@ -2505,6 +2522,24 @@ export class SeamHttpEndpoints {
     ): ReturnType<SeamHttpConnectWebviews['list']> {
       const seam = SeamHttpConnectWebviews.fromClient(client, defaults)
       return seam.list(...args)
+    }
+  }
+
+  /**
+   * Creates a new [Connect Webview](https://www.seam.co/docs/core-concepts/connect-webviews) that lets a user sign in again to the provider of an existing [connected account](https://www.seam.co/docs/core-concepts/connected-accounts), for example after the account was disconnected.
+   *
+   * The Connect Webview opens directly on the connected account's provider and is associated with the connected account's customer. When the user signs in to the same provider account, Seam reconnects the existing connected account instead of creating a new one.
+   */
+  get '/connect_webviews/reconnect'(): (
+    parameters: ConnectWebviewsReconnectParameters,
+    options?: ConnectWebviewsReconnectOptions,
+  ) => ConnectWebviewsReconnectRequest {
+    const { client, defaults } = this
+    return function connectWebviewsReconnect(
+      ...args: Parameters<SeamHttpConnectWebviews['reconnect']>
+    ): ReturnType<SeamHttpConnectWebviews['reconnect']> {
+      const seam = SeamHttpConnectWebviews.fromClient(client, defaults)
+      return seam.reconnect(...args)
     }
   }
 
@@ -3313,6 +3348,54 @@ export class SeamHttpEndpoints {
     ): ReturnType<SeamHttpPhonesSimulate['createSandboxPhone']> {
       const seam = SeamHttpPhonesSimulate.fromClient(client, defaults)
       return seam.createSandboxPhone(...args)
+    }
+  }
+
+  /**
+   * Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields. The returned action attempt stays `pending` until the pool controller reports the requested state back, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`.
+   */
+  get '/pools/heat'(): (
+    parameters: PoolsHeatParameters,
+    options?: PoolsHeatOptions,
+  ) => PoolsHeatRequest {
+    const { client, defaults } = this
+    return function poolsHeat(
+      ...args: Parameters<SeamHttpPools['heat']>
+    ): ReturnType<SeamHttpPools['heat']> {
+      const seam = SeamHttpPools.fromClient(client, defaults)
+      return seam.heat(...args)
+    }
+  }
+
+  /**
+   * Returns a list of all pool controllers, pools, and spas. Each controller lists its pools and spas in `child_device_ids`, and each pool or spa carries its controller in `parent_device_id`.
+   */
+  get '/pools/list'(): (
+    parameters?: PoolsListParameters,
+    options?: PoolsListOptions,
+  ) => PoolsListRequest {
+    const { client, defaults } = this
+    return function poolsList(
+      ...args: Parameters<SeamHttpPools['list']>
+    ): ReturnType<SeamHttpPools['list']> {
+      const seam = SeamHttpPools.fromClient(client, defaults)
+      return seam.list(...args)
+    }
+  }
+
+  /**
+   * Turns off equipment that Seam controls for specified pool or spa water. To turn off only the temperature controller, pass `temperature_controller_mode: "off"`. If you omit every equipment option, Seam turns off all equipment that it controls for the water. Seam controls only the temperature controller today, so both requests do the same thing, but a request without options will also turn off any equipment that Seam adds control of later, such as lights. The set point is left unchanged. The returned action attempt stays `pending` until the pool controller reports temperature control as off, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`.
+   */
+  get '/pools/turn_off'(): (
+    parameters: PoolsTurnOffParameters,
+    options?: PoolsTurnOffOptions,
+  ) => PoolsTurnOffRequest {
+    const { client, defaults } = this
+    return function poolsTurnOff(
+      ...args: Parameters<SeamHttpPools['turnOff']>
+    ): ReturnType<SeamHttpPools['turnOff']> {
+      const seam = SeamHttpPools.fromClient(client, defaults)
+      return seam.turnOff(...args)
     }
   }
 
@@ -4428,6 +4511,7 @@ export type SeamHttpEndpointQueryPaths =
   | '/noise_sensors/noise_thresholds/list'
   | '/phones/get'
   | '/phones/list'
+  | '/pools/list'
   | '/spaces/get'
   | '/spaces/get_related'
   | '/spaces/list'
@@ -4524,6 +4608,7 @@ export type SeamHttpEndpointMutationPaths =
   | '/client_sessions/revoke'
   | '/connect_webviews/create'
   | '/connect_webviews/delete'
+  | '/connect_webviews/reconnect'
   | '/connected_accounts/delete'
   | '/connected_accounts/sync'
   | '/connected_accounts/update'
@@ -4552,6 +4637,8 @@ export type SeamHttpEndpointMutationPaths =
   | '/noise_sensors/simulate/trigger_noise_threshold'
   | '/phones/deactivate'
   | '/phones/simulate/create_sandbox_phone'
+  | '/pools/heat'
+  | '/pools/turn_off'
   | '/spaces/add_acs_entrances'
   | '/spaces/add_connected_account'
   | '/spaces/add_devices'

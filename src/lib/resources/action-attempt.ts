@@ -2532,6 +2532,98 @@ export type ActionAttempt =
       action_attempt_id: string
 
       /**
+       * Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back.
+       */
+      action_type: 'SET_TEMPERATURE_CONTROLLER_MODE'
+
+      /**
+       * Date and time at which the action attempt was created.
+       */
+      created_at: string
+
+      /**
+       * Error associated with the action.
+       */
+      error: null
+      /**
+       * Result of the action.
+       */
+      result: {}
+
+      status: 'success'
+    }
+  | {
+      /**
+       * ID of the action attempt.
+       */
+      action_attempt_id: string
+
+      /**
+       * Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back.
+       */
+      action_type: 'SET_TEMPERATURE_CONTROLLER_MODE'
+
+      /**
+       * Date and time at which the action attempt was created.
+       */
+      created_at: string
+
+      /**
+       * Error associated with the action.
+       */
+      error: null
+      /**
+       * Result of the action.
+       */
+      result: null
+
+      status: 'pending'
+    }
+  | {
+      /**
+       * ID of the action attempt.
+       */
+      action_attempt_id: string
+
+      /**
+       * Action attempt to track the status of setting the mode of a temperature controller, such as heating pool or spa water to a set point or turning its heating off. The attempt succeeds only once the controller reports the requested state back.
+       */
+      action_type: 'SET_TEMPERATURE_CONTROLLER_MODE'
+
+      /**
+       * Date and time at which the action attempt was created.
+       */
+      created_at: string
+
+      /**
+       * Error associated with the action.
+       */
+      error: {
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Type of the error.
+         */
+        type: string
+      }
+
+      /**
+       * Result of the action.
+       */
+      result: null
+
+      status: 'error'
+    }
+  | {
+      /**
+       * ID of the action attempt.
+       */
+      action_attempt_id: string
+
+      /**
        * Syncing access codes is pending.
        */
       action_type: 'SYNC_ACCESS_CODES'

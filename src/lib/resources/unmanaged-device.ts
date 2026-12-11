@@ -16,6 +16,10 @@ export type UnmanagedDevice = {
    */
   can_configure_auto_lock?: boolean | undefined
   /**
+   * Indicates whether the device supports controlling its primary target temperature.
+   */
+  can_control_temperature?: boolean | undefined
+  /**
    * Indicates whether the thermostat supports cooling.
    */
   can_hvac_cool?: boolean | undefined
@@ -181,6 +185,7 @@ export type UnmanagedDevice = {
     | 'cielo_thermostat'
     | 'honeywell_tcc_thermostat'
     | 'nexia_thermostat'
+    | 'mysa_thermostat'
     | 'smartthings_thermostat'
     | 'ios_phone'
     | 'android_phone'
@@ -188,9 +193,16 @@ export type UnmanagedDevice = {
     | 'tapo_camera'
     | 'arlo_camera'
     | 'reolink_camera'
+    | 'hikvision_camera'
     | 'unifi_protect_camera'
     | 'sonos_speaker'
     | 'alertify_sensor'
+    | 'hayward_pool_controller'
+    | 'jandy_pool_controller'
+    | 'pentair_pool_controller'
+    | 'hayward_pool'
+    | 'jandy_pool'
+    | 'pentair_pool'
 
   /**
    * Display name of the device, defaults to nickname (if it is set) or `properties.appearance.name`, otherwise. Enables administrators and users to identify the device easily, especially when there are numerous devices.
@@ -1092,6 +1104,24 @@ export type UnmanagedDevice = {
          * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
          */
         warning_code: 'hub_required_for_additional_capabilities'
+      } /**
+     * Indicates that a technician has put the pool controller in service mode. Schedules and remote changes will not run until it is switched back.
+     */
+    | {
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: 'service_mode'
       } /**
      * Indicates a provider-specific issue that may affect device functionality.
      */

@@ -18,7 +18,7 @@ export type Space = {
   created_at: string
 
   /**
-   * Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `<connector_type>_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam).
+   * Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `<connector_type>_name` key, which Seam preserves when you rename the space (read-only — managed by Seam).
    */
   customer_data?:
     | {

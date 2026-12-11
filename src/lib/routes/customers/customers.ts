@@ -979,6 +979,7 @@ export type CustomersCreatePortalParameters = {
           | {
               /**
                * List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.
+               * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.
                */
               accepted_providers?: Array<string> | undefined
               /**
@@ -987,6 +988,7 @@ export type CustomersCreatePortalParameters = {
               exclude?: boolean | undefined
               /**
                * List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.
+               * @deprecated Will be removed. Use `provider_category` to choose which providers the Connect Webview shows.
                */
               excluded_providers?: Array<string> | undefined
             }
