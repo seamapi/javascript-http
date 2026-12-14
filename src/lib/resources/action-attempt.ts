@@ -1516,7 +1516,7 @@ export type ActionAttempt =
          */
         client_session_token?: string | undefined
         /**
-         * The actual PIN code for code access methods.
+         * The PIN code for code access methods. Can be null until the access method is first issued. The PIN can change after that, for example when the access method is reissued on a new device, and the `access_method.reissued` event carries the new PIN.
          */
         code?: string | null | undefined
         /**
