@@ -28,8 +28,13 @@ import {
   limitToSeamHttpRequestOptions,
   parseOptions,
 } from 'lib/parse-options.js'
+import type { ActionAttempt } from 'lib/resources/action-attempt.js'
+import { SeamHttpActionAttempts } from 'lib/routes/action-attempts/index.js'
 import { SeamHttpClientSessions } from 'lib/routes/client-sessions/index.js'
-import type { SeamPaginatedRequest } from 'lib/seam-http-request.js'
+import {
+  SeamHttpRequest,
+  type SeamPaginatedRequest,
+} from 'lib/seam-http-request.js'
 import { SeamPaginator } from 'lib/seam-paginator.js'
 
 import { SeamHttpCamerasLiveViews } from './live-views/index.js'
@@ -162,4 +167,98 @@ export class SeamHttpCameras {
   get liveViews(): SeamHttpCamerasLiveViews {
     return SeamHttpCamerasLiveViews.fromClient(this.client, this.defaults)
   }
+
+  /**
+   * Retrieves a short video clip captured for a camera event. Use the returned action attempt to track provider-hosted media retrieval.
+   */
+  getClip(
+    parameters: CamerasGetClipParameters,
+    options: CamerasGetClipOptions = {},
+  ): CamerasGetClipRequest {
+    return new SeamHttpRequest(this, {
+      pathname: '/cameras/get_clip',
+      method: 'POST',
+      body: parameters,
+      parameters,
+      hasRequiredParameters: true,
+      requiredParameterNames: ['event_id'],
+      atLeastOneParameterNames: [],
+      responseKey: 'action_attempt',
+      options,
+      actionAttempts: () =>
+        SeamHttpActionAttempts.fromClient(this.client, {
+          ...this.defaults,
+          waitForActionAttempt: false,
+        }),
+    })
+  }
+
+  /**
+   * Retrieves a representative still image captured for a camera event. Use the returned action attempt to track provider-hosted media retrieval.
+   */
+  getImage(
+    parameters: CamerasGetImageParameters,
+    options: CamerasGetImageOptions = {},
+  ): CamerasGetImageRequest {
+    return new SeamHttpRequest(this, {
+      pathname: '/cameras/get_image',
+      method: 'POST',
+      body: parameters,
+      parameters,
+      hasRequiredParameters: true,
+      requiredParameterNames: ['event_id'],
+      atLeastOneParameterNames: [],
+      responseKey: 'action_attempt',
+      options,
+      actionAttempts: () =>
+        SeamHttpActionAttempts.fromClient(this.client, {
+          ...this.defaults,
+          waitForActionAttempt: false,
+        }),
+    })
+  }
 }
+
+export type CamerasGetClipParameters = {
+  /**
+   * ID of the camera event whose clip you want to retrieve.
+   */
+  event_id: string
+}
+
+/**
+ * @deprecated Use CamerasGetClipRequest instead.
+ */
+export type CamerasGetClipResponse = { action_attempt: ActionAttempt }
+
+export type CamerasGetClipRequest = SeamHttpRequest<
+  CamerasGetClipResponse,
+  'action_attempt'
+>
+
+export type CamerasGetClipOptions = Pick<
+  SeamHttpRequestOptions,
+  'waitForActionAttempt'
+>
+
+export type CamerasGetImageParameters = {
+  /**
+   * ID of the camera event whose image you want to retrieve.
+   */
+  event_id: string
+}
+
+/**
+ * @deprecated Use CamerasGetImageRequest instead.
+ */
+export type CamerasGetImageResponse = { action_attempt: ActionAttempt }
+
+export type CamerasGetImageRequest = SeamHttpRequest<
+  CamerasGetImageResponse,
+  'action_attempt'
+>
+
+export type CamerasGetImageOptions = Pick<
+  SeamHttpRequestOptions,
+  'waitForActionAttempt'
+>

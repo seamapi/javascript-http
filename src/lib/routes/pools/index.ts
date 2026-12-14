@@ -4,3 +4,4 @@
  */
 
 export * from './pools.js'
+export * from './schedules/index.js'

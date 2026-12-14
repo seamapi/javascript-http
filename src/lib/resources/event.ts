@@ -3120,9 +3120,10 @@ export type SeamEvent =
        */
       is_backup_code?: boolean | undefined
       /**
-       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
        */
-      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      mode?:
+        'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code' | undefined
       /**
        * Date and time at which the event occurred.
        */
@@ -3166,9 +3167,10 @@ export type SeamEvent =
       event_type: 'access_method.revoked'
 
       /**
-       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
        */
-      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      mode?:
+        'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code' | undefined
       /**
        * Date and time at which the event occurred.
        */
@@ -3212,9 +3214,10 @@ export type SeamEvent =
       event_type: 'access_method.card_encoding_required'
 
       /**
-       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
        */
-      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      mode?:
+        'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code' | undefined
       /**
        * Date and time at which the event occurred.
        */
@@ -3262,9 +3265,10 @@ export type SeamEvent =
        */
       failed_to_delete_access_code_ids?: Array<string> | undefined
       /**
-       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
        */
-      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      mode?:
+        'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code' | undefined
       /**
        * Date and time at which the event occurred.
        */
@@ -3316,9 +3320,10 @@ export type SeamEvent =
        */
       is_backup_code?: boolean | undefined
       /**
-       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
        */
-      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      mode?:
+        'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code' | undefined
       /**
        * Date and time at which the event occurred.
        */
@@ -3362,9 +3367,10 @@ export type SeamEvent =
       event_type: 'access_method.created'
 
       /**
-       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
        */
-      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      mode?:
+        'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code' | undefined
       /**
        * Date and time at which the event occurred.
        */
@@ -3408,9 +3414,10 @@ export type SeamEvent =
       event_type: 'access_method.delay_in_issuing'
 
       /**
-       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
        */
-      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      mode?:
+        'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code' | undefined
       /**
        * Date and time at which the event occurred.
        */
@@ -3454,9 +3461,10 @@ export type SeamEvent =
       event_type: 'access_method.failed_to_issue'
 
       /**
-       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
        */
-      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      mode?:
+        'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code' | undefined
       /**
        * Date and time at which the event occurred.
        */
@@ -3500,9 +3508,10 @@ export type SeamEvent =
       event_type: 'access_method.failed_to_delete'
 
       /**
-       * Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+       * Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
        */
-      mode?: 'code' | 'card' | 'mobile_key' | 'cloud_key' | undefined
+      mode?:
+        'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code' | undefined
       /**
        * Date and time at which the event occurred.
        */
@@ -7953,6 +7962,14 @@ export type SeamEvent =
     }
   | {
       /**
+       * Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected.
+       */
+      can_get_clip?: boolean | undefined
+      /**
+       * Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected.
+       */
+      can_get_image?: boolean | undefined
+      /**
        * Custom metadata of the connected account, present when connected_account_id is provided.
        */
       connected_account_custom_metadata?:
@@ -7998,6 +8015,7 @@ export type SeamEvent =
 
       /**
        * URL to a thumbnail image captured at the time of activation.
+       * @deprecated Use `/cameras/get_image` with `event_id` instead.
        */
       image_url?: string | undefined
       /**
@@ -8006,6 +8024,7 @@ export type SeamEvent =
       is_motion_detected?: boolean | undefined
       /**
        * IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one.
+       * @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.
        */
       media_ids?: Array<string> | undefined
       /**
@@ -8015,6 +8034,7 @@ export type SeamEvent =
 
       /**
        * URL to a short video clip captured at the time of activation.
+       * @deprecated Use `/cameras/get_clip` with `event_id` instead.
        */
       video_url?: string | undefined
       /**
@@ -8023,6 +8043,14 @@ export type SeamEvent =
       workspace_id: string
     }
   | {
+      /**
+       * Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected.
+       */
+      can_get_clip?: boolean | undefined
+      /**
+       * Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected.
+       */
+      can_get_image?: boolean | undefined
       /**
        * Custom metadata of the connected account, present when connected_account_id is provided.
        */
@@ -8065,10 +8093,12 @@ export type SeamEvent =
 
       /**
        * URL to a thumbnail image captured at the time the doorbell was pressed.
+       * @deprecated Use `/cameras/get_image` with `event_id` instead.
        */
       image_url?: string | undefined
       /**
        * IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one.
+       * @deprecated Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.
        */
       media_ids?: Array<string> | undefined
       /**
@@ -8078,6 +8108,7 @@ export type SeamEvent =
 
       /**
        * URL to a short video clip captured at the time the doorbell was pressed.
+       * @deprecated Use `/cameras/get_clip` with `event_id` instead.
        */
       video_url?: string | undefined
       /**
