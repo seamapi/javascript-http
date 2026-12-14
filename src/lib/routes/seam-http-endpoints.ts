@@ -320,6 +320,15 @@ import {
   SeamHttpActionAttempts,
 } from './action-attempts/index.js'
 import {
+  type CamerasGetClipOptions,
+  type CamerasGetClipParameters,
+  type CamerasGetClipRequest,
+  type CamerasGetImageOptions,
+  type CamerasGetImageParameters,
+  type CamerasGetImageRequest,
+  SeamHttpCameras,
+} from './cameras/index.js'
+import {
   type CamerasLiveViewsCreateOptions,
   type CamerasLiveViewsCreateParameters,
   type CamerasLiveViewsCreateRequest,
@@ -574,6 +583,24 @@ import {
   type PoolsTurnOffRequest,
   SeamHttpPools,
 } from './pools/index.js'
+import {
+  type PoolsSchedulesCreateOptions,
+  type PoolsSchedulesCreateParameters,
+  type PoolsSchedulesCreateRequest,
+  type PoolsSchedulesDeleteOptions,
+  type PoolsSchedulesDeleteParameters,
+  type PoolsSchedulesDeleteRequest,
+  type PoolsSchedulesGetOptions,
+  type PoolsSchedulesGetParameters,
+  type PoolsSchedulesGetRequest,
+  type PoolsSchedulesListOptions,
+  type PoolsSchedulesListParameters,
+  type PoolsSchedulesListRequest,
+  type PoolsSchedulesUpdateOptions,
+  type PoolsSchedulesUpdateParameters,
+  type PoolsSchedulesUpdateRequest,
+  SeamHttpPoolsSchedules,
+} from './pools/schedules/index.js'
 import {
   SeamHttpSpaces,
   type SpacesAddAcsEntrancesOptions,
@@ -2282,6 +2309,38 @@ export class SeamHttpEndpoints {
   }
 
   /**
+   * Retrieves a short video clip captured for a camera event. Use the returned action attempt to track provider-hosted media retrieval.
+   */
+  get '/cameras/get_clip'(): (
+    parameters: CamerasGetClipParameters,
+    options?: CamerasGetClipOptions,
+  ) => CamerasGetClipRequest {
+    const { client, defaults } = this
+    return function camerasGetClip(
+      ...args: Parameters<SeamHttpCameras['getClip']>
+    ): ReturnType<SeamHttpCameras['getClip']> {
+      const seam = SeamHttpCameras.fromClient(client, defaults)
+      return seam.getClip(...args)
+    }
+  }
+
+  /**
+   * Retrieves a representative still image captured for a camera event. Use the returned action attempt to track provider-hosted media retrieval.
+   */
+  get '/cameras/get_image'(): (
+    parameters: CamerasGetImageParameters,
+    options?: CamerasGetImageOptions,
+  ) => CamerasGetImageRequest {
+    const { client, defaults } = this
+    return function camerasGetImage(
+      ...args: Parameters<SeamHttpCameras['getImage']>
+    ): ReturnType<SeamHttpCameras['getImage']> {
+      const seam = SeamHttpCameras.fromClient(client, defaults)
+      return seam.getImage(...args)
+    }
+  }
+
+  /**
    * Creates a short-lived live view session for a single camera. Pass the returned session ID and token to `/cameras/live_views/offer` to start a WebRTC stream, and to `/cameras/live_views/stop` to end the session.
    *
    * Camera live view is in public beta and enabled by default in production and sandbox workspaces. Use your API key on your backend to create a client session with access to the camera's connected account, then authenticate live view requests with that client session's token. To check whether a camera supports live view, use `device.can_stream_live_video`.
@@ -3140,6 +3199,7 @@ export class SeamHttpEndpoints {
 
   /**
    * Returns a specified piece of media, such as a video clip or thumbnail image captured for a camera event, with a short-lived URL from which you can download it. Camera events list their media in `media_ids`. This endpoint is in beta.
+   * @deprecated Use `/cameras/get_clip` or `/cameras/get_image` with `event_id` instead.
    */
   get '/media/get'(): (
     parameters: MediaGetParameters,
@@ -3396,6 +3456,86 @@ export class SeamHttpEndpoints {
     ): ReturnType<SeamHttpPools['turnOff']> {
       const seam = SeamHttpPools.fromClient(client, defaults)
       return seam.turnOff(...args)
+    }
+  }
+
+  /**
+   * Creates a pool schedule, which heats specified pool or spa water to a set point from `starts_at` until `ends_at`. When the schedule ends, Seam turns the heating off unless another schedule is active. When schedules on the same water overlap, Seam heats to the highest set point among them. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields.
+   */
+  get '/pools/schedules/create'(): (
+    parameters: PoolsSchedulesCreateParameters,
+    options?: PoolsSchedulesCreateOptions,
+  ) => PoolsSchedulesCreateRequest {
+    const { client, defaults } = this
+    return function poolsSchedulesCreate(
+      ...args: Parameters<SeamHttpPoolsSchedules['create']>
+    ): ReturnType<SeamHttpPoolsSchedules['create']> {
+      const seam = SeamHttpPoolsSchedules.fromClient(client, defaults)
+      return seam.create(...args)
+    }
+  }
+
+  /**
+   * Deletes a specified pool schedule. If the schedule is active, Seam turns the heating off right away unless another schedule is active. A client session for a customer can delete only the pool schedules that it created.
+   */
+  get '/pools/schedules/delete'(): (
+    parameters: PoolsSchedulesDeleteParameters,
+    options?: PoolsSchedulesDeleteOptions,
+  ) => PoolsSchedulesDeleteRequest {
+    const { client, defaults } = this
+    return function poolsSchedulesDelete(
+      ...args: Parameters<SeamHttpPoolsSchedules['delete']>
+    ): ReturnType<SeamHttpPoolsSchedules['delete']> {
+      const seam = SeamHttpPoolsSchedules.fromClient(client, defaults)
+      return seam.delete(...args)
+    }
+  }
+
+  /**
+   * Returns a specified pool schedule.
+   */
+  get '/pools/schedules/get'(): (
+    parameters: PoolsSchedulesGetParameters,
+    options?: PoolsSchedulesGetOptions,
+  ) => PoolsSchedulesGetRequest {
+    const { client, defaults } = this
+    return function poolsSchedulesGet(
+      ...args: Parameters<SeamHttpPoolsSchedules['get']>
+    ): ReturnType<SeamHttpPoolsSchedules['get']> {
+      const seam = SeamHttpPoolsSchedules.fromClient(client, defaults)
+      return seam.get(...args)
+    }
+  }
+
+  /**
+   * Returns a list of pool schedules, newest first.
+   */
+  get '/pools/schedules/list'(): (
+    parameters?: PoolsSchedulesListParameters,
+    options?: PoolsSchedulesListOptions,
+  ) => PoolsSchedulesListRequest {
+    const { client, defaults } = this
+    return function poolsSchedulesList(
+      ...args: Parameters<SeamHttpPoolsSchedules['list']>
+    ): ReturnType<SeamHttpPoolsSchedules['list']> {
+      const seam = SeamHttpPoolsSchedules.fromClient(client, defaults)
+      return seam.list(...args)
+    }
+  }
+
+  /**
+   * Updates a specified pool schedule. Seam applies the change to the pool or spa right away if it affects the heating now. A client session for a customer can update only the pool schedules that it created.
+   */
+  get '/pools/schedules/update'(): (
+    parameters: PoolsSchedulesUpdateParameters,
+    options?: PoolsSchedulesUpdateOptions,
+  ) => PoolsSchedulesUpdateRequest {
+    const { client, defaults } = this
+    return function poolsSchedulesUpdate(
+      ...args: Parameters<SeamHttpPoolsSchedules['update']>
+    ): ReturnType<SeamHttpPoolsSchedules['update']> {
+      const seam = SeamHttpPoolsSchedules.fromClient(client, defaults)
+      return seam.update(...args)
     }
   }
 
@@ -4512,6 +4652,8 @@ export type SeamHttpEndpointQueryPaths =
   | '/phones/get'
   | '/phones/list'
   | '/pools/list'
+  | '/pools/schedules/get'
+  | '/pools/schedules/list'
   | '/spaces/get'
   | '/spaces/get_related'
   | '/spaces/list'
@@ -4547,6 +4689,7 @@ export type SeamHttpEndpointPaginatedQueryPaths =
   | '/connected_accounts/list'
   | '/devices/list'
   | '/devices/unmanaged/list'
+  | '/pools/schedules/list'
   | '/spaces/list'
   | '/user_identities/list'
   | '/user_identities/unmanaged/list'
@@ -4598,6 +4741,8 @@ export type SeamHttpEndpointMutationPaths =
   | '/acs/users/suspend'
   | '/acs/users/unsuspend'
   | '/acs/users/update'
+  | '/cameras/get_clip'
+  | '/cameras/get_image'
   | '/cameras/live_views/create'
   | '/cameras/live_views/offer'
   | '/cameras/live_views/stop'
@@ -4639,6 +4784,9 @@ export type SeamHttpEndpointMutationPaths =
   | '/phones/simulate/create_sandbox_phone'
   | '/pools/heat'
   | '/pools/turn_off'
+  | '/pools/schedules/create'
+  | '/pools/schedules/delete'
+  | '/pools/schedules/update'
   | '/spaces/add_acs_entrances'
   | '/spaces/add_connected_account'
   | '/spaces/add_devices'

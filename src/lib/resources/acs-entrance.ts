@@ -156,6 +156,10 @@ export type AcsEntrance = {
    */
   can_unlock_with_mobile_key?: boolean | undefined
   /**
+   * Indicates whether the ACS entrance can be unlocked with QR code credentials.
+   */
+  can_unlock_with_qr_code?: boolean | undefined
+  /**
    * ID of the [connected account](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details) associated with the [entrance](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details).
    */
   connected_account_id: string

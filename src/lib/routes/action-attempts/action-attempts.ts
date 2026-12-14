@@ -240,6 +240,8 @@ export type ActionAttemptsListParameters = {
    */
   action_types?:
     | Array<
+        | 'GET_CAMERA_CLIP'
+        | 'GET_CAMERA_IMAGE'
         | 'LOCK_DOOR'
         | 'UNLOCK_DOOR'
         | 'SCAN_CREDENTIAL'

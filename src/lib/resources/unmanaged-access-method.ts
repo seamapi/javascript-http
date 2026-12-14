@@ -118,9 +118,9 @@ export type UnmanagedAccessMethod = {
    */
   issued_at: string | null
   /**
-   * Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+   * Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
    */
-  mode: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+  mode: 'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code'
 
   /**
    * Pending mutations for the [access method](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant). Indicates operations that are in progress.

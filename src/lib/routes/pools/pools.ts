@@ -38,6 +38,8 @@ import {
 } from 'lib/seam-http-request.js'
 import { SeamPaginator } from 'lib/seam-paginator.js'
 
+import { SeamHttpPoolsSchedules } from './schedules/index.js'
+
 export class SeamHttpPools {
   client: Client
   readonly defaults: Required<SeamHttpRequestOptions>
@@ -161,6 +163,10 @@ export class SeamHttpPools {
     this.client.defaults.headers = { ...headers, ...authHeaders }
     const clientSessions = SeamHttpClientSessions.fromClient(this.client)
     await clientSessions.get()
+  }
+
+  get schedules(): SeamHttpPoolsSchedules {
+    return SeamHttpPoolsSchedules.fromClient(this.client, this.defaults)
   }
 
   /**

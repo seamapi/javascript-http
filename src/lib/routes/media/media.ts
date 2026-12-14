@@ -163,6 +163,7 @@ export class SeamHttpMedia {
 
   /**
    * Returns a specified piece of media, such as a video clip or thumbnail image captured for a camera event, with a short-lived URL from which you can download it. Camera events list their media in `media_ids`. This endpoint is in beta.
+   * @deprecated Use `/cameras/get_clip` or `/cameras/get_image` with `event_id` instead.
    */
   get(
     parameters: MediaGetParameters,

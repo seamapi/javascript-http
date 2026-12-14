@@ -14,9 +14,9 @@
  */
 export type AcsCredential = {
   /**
-   * Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+   * Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
    */
-  access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+  access_method: 'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code'
 
   /**
    * ID of the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials).

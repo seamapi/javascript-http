@@ -232,9 +232,9 @@ export type AccessGrant = {
      */
     instant_key_max_use_count?: number | undefined
     /**
-     * Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+     * Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
      */
-    mode: 'code' | 'card' | 'mobile_key' | 'cloud_key'
+    mode: 'code' | 'card' | 'mobile_key' | 'cloud_key' | 'qr_code'
   }>
 
   /**
