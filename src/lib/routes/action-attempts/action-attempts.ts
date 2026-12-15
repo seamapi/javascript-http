@@ -248,6 +248,7 @@ export type ActionAttemptsListParameters = {
         | 'ENCODE_CREDENTIAL'
         | 'SCAN_TO_ASSIGN_CREDENTIAL'
         | 'ASSIGN_CREDENTIAL'
+        | 'GET_QR_CODE'
         | 'RESET_SANDBOX_WORKSPACE'
         | 'SET_FAN_MODE'
         | 'SET_HVAC_MODE'

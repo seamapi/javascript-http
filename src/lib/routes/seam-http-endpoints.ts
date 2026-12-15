@@ -136,6 +136,9 @@ import {
   type AccessMethodsEncodeRequest,
   type AccessMethodsGetOptions,
   type AccessMethodsGetParameters,
+  type AccessMethodsGetQrCodeOptions,
+  type AccessMethodsGetQrCodeParameters,
+  type AccessMethodsGetQrCodeRequest,
   type AccessMethodsGetRelatedOptions,
   type AccessMethodsGetRelatedParameters,
   type AccessMethodsGetRelatedRequest,
@@ -1469,6 +1472,22 @@ export class SeamHttpEndpoints {
     ): ReturnType<SeamHttpAccessMethods['get']> {
       const seam = SeamHttpAccessMethods.fromClient(client, defaults)
       return seam.get(...args)
+    }
+  }
+
+  /**
+   * Gets the current QR code of a specified `qr_code` access method. Returns an [action attempt](https://www.seam.co/docs/core-concepts/action-attempts) whose result contains the QR code as an SVG image.
+   */
+  get '/access_methods/get_qr_code'(): (
+    parameters: AccessMethodsGetQrCodeParameters,
+    options?: AccessMethodsGetQrCodeOptions,
+  ) => AccessMethodsGetQrCodeRequest {
+    const { client, defaults } = this
+    return function accessMethodsGetQrCode(
+      ...args: Parameters<SeamHttpAccessMethods['getQrCode']>
+    ): ReturnType<SeamHttpAccessMethods['getQrCode']> {
+      const seam = SeamHttpAccessMethods.fromClient(client, defaults)
+      return seam.getQrCode(...args)
     }
   }
 
@@ -4714,6 +4733,7 @@ export type SeamHttpEndpointMutationPaths =
   | '/access_methods/assign_card'
   | '/access_methods/delete'
   | '/access_methods/encode'
+  | '/access_methods/get_qr_code'
   | '/access_methods/unlock_door'
   | '/acs/access_groups/add_user'
   | '/acs/access_groups/delete'

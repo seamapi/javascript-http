@@ -267,6 +267,31 @@ export class SeamHttpAccessMethods {
   }
 
   /**
+   * Gets the current QR code of a specified `qr_code` access method. Returns an [action attempt](https://www.seam.co/docs/core-concepts/action-attempts) whose result contains the QR code as an SVG image.
+   */
+  getQrCode(
+    parameters: AccessMethodsGetQrCodeParameters,
+    options: AccessMethodsGetQrCodeOptions = {},
+  ): AccessMethodsGetQrCodeRequest {
+    return new SeamHttpRequest(this, {
+      pathname: '/access_methods/get_qr_code',
+      method: 'POST',
+      body: parameters,
+      parameters,
+      hasRequiredParameters: true,
+      requiredParameterNames: ['access_method_id'],
+      atLeastOneParameterNames: [],
+      responseKey: 'action_attempt',
+      options,
+      actionAttempts: () =>
+        SeamHttpActionAttempts.fromClient(this.client, {
+          ...this.defaults,
+          waitForActionAttempt: false,
+        }),
+    })
+  }
+
+  /**
    * Gets all related resources for one or more Access Methods.
    */
   getRelated(
@@ -440,6 +465,28 @@ export type AccessMethodsGetRequest = SeamHttpRequest<
 >
 
 export interface AccessMethodsGetOptions {}
+
+export type AccessMethodsGetQrCodeParameters = {
+  /**
+   * ID of the `qr_code` access method whose QR code to get.
+   */
+  access_method_id: string
+}
+
+/**
+ * @deprecated Use AccessMethodsGetQrCodeRequest instead.
+ */
+export type AccessMethodsGetQrCodeResponse = { action_attempt: ActionAttempt }
+
+export type AccessMethodsGetQrCodeRequest = SeamHttpRequest<
+  AccessMethodsGetQrCodeResponse,
+  'action_attempt'
+>
+
+export type AccessMethodsGetQrCodeOptions = Pick<
+  SeamHttpRequestOptions,
+  'waitForActionAttempt'
+>
 
 export type AccessMethodsGetRelatedParameters = {
   /**

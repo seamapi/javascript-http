@@ -1766,6 +1766,106 @@ export type ActionAttempt =
       action_attempt_id: string
 
       /**
+       * Action attempt to track the status of getting the current QR code of an access method.
+       */
+      action_type: 'GET_QR_CODE'
+
+      /**
+       * Date and time at which the action attempt was created.
+       */
+      created_at: string
+
+      error: null
+      /**
+       * Result of getting the QR code of an access method.
+       */
+      result: {
+        /**
+         * ID of the access method that the QR code belongs to.
+         */
+        access_method_id: string
+
+        /**
+         * Date and time at which the QR code stops working. Request a new QR code shortly before then. Omitted when the QR code does not change, in which case you can print or email it.
+         */
+        expires_at?: string | undefined
+        /**
+         * QR code as SVG markup, black on white, with a logo in the middle. Anyone who has it can open the door. Returned when you get the action attempt, for at most 10 minutes after it succeeds. Omitted when you list action attempts.
+         */
+        svg?: string | undefined
+      }
+
+      status: 'success'
+    }
+  | {
+      /**
+       * ID of the action attempt.
+       */
+      action_attempt_id: string
+
+      /**
+       * Action attempt to track the status of getting the current QR code of an access method.
+       */
+      action_type: 'GET_QR_CODE'
+
+      /**
+       * Date and time at which the action attempt was created.
+       */
+      created_at: string
+
+      error: null
+      /**
+       * Result of getting the QR code of an access method.
+       */
+      result: null
+
+      status: 'pending'
+    }
+  | {
+      /**
+       * ID of the action attempt.
+       */
+      action_attempt_id: string
+
+      /**
+       * Action attempt to track the status of getting the current QR code of an access method.
+       */
+      action_type: 'GET_QR_CODE'
+
+      /**
+       * Date and time at which the action attempt was created.
+       */
+      created_at: string
+
+      error: {
+        /**
+         * Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Error type to indicate that the QR code cannot be shown. The access method is not issued yet or was revoked, its Access Grant has ended, or the QR code that this action attempt returned has expired.
+         */
+        type:
+          | 'uncategorized_error'
+          | 'action_attempt_expired'
+          | 'qr_code_unavailable'
+      }
+
+      /**
+       * Result of getting the QR code of an access method.
+       */
+      result: null
+
+      status: 'error'
+    }
+  | {
+      /**
+       * ID of the action attempt.
+       */
+      action_attempt_id: string
+
+      /**
        * Action attempt to track the status of resetting a sandbox workspace.
        */
       action_type: 'RESET_SANDBOX_WORKSPACE'
