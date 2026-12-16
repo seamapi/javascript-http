@@ -1425,6 +1425,10 @@ export type Device = {
         hikvision_camera_metadata?:
           | {
               /**
+               * Name given to the camera when it was connected to Seam.
+               */
+              camera_name?: string | undefined
+              /**
                * Device name configured on the camera.
                */
               device_name?: string | undefined
