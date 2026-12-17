@@ -382,11 +382,12 @@ export type ConnectWebviewsCreateParameters = {
         | 'hayward_omnilogic'
         | 'jandy_iaqualink'
         | 'pentair_intellicenter'
-        | 'hikvision'
+        | 'hikvision_terminal'
         | 'hikvision_camera'
         | 'tuya'
         | 'hid_cm'
         | 'google_nest'
+        | 'hikvision'
         | 'slack'
       >
     | undefined
