@@ -1062,47 +1062,6 @@ export type AccessCode = {
          */
         warning_code: 'time_frame_adjusted_for_unknown_time_zone'
       } /**
-     * Code was modified or removed externally after Seam successfully set it on the device. External modification is allowed for this code, so the externally modified state is being honored.
-     */
-    | {
-        /**
-         * Indicates the type of external modification. `modified` means the code's PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended.
-         */
-        change_type?: 'modified' | 'removed' | 'deactivated' | undefined
-        /**
-         * Date and time at which Seam created the warning.
-         */
-        created_at?: string | undefined
-        /**
-         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
-         */
-        message: string
-
-        /**
-         * List of fields that were changed externally, with their previous and new values.
-         */
-        modified_fields?:
-          | Array<{
-              /**
-               * The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`).
-               */
-              field: string
-
-              /**
-               * The previous value of the field.
-               */
-              from: string | null
-              /**
-               * The new value of the field.
-               */
-              to: string | null
-            }>
-          | undefined
-        /**
-         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
-         */
-        warning_code: 'external_modification_in_effect'
-      } /**
      * Delay in setting code on device.
      */
     | {
