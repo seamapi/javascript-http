@@ -578,6 +578,7 @@ export type DevicesListParameters = {
     | 'ubiquiti'
     | 'trane'
     | 'american_standard'
+    | 'hikvision'
     | 'akiles'
     | 'aqara'
     | 'ecobee'
@@ -621,7 +622,7 @@ export type DevicesListParameters = {
     | 'hayward_omnilogic'
     | 'jandy_iaqualink'
     | 'pentair_intellicenter'
-    | 'hikvision'
+    | 'hikvision_terminal'
     | 'hikvision_camera'
     | 'tuya'
     | undefined
