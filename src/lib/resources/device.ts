@@ -255,6 +255,7 @@ export type Device = {
     | 'arlo_camera'
     | 'reolink_camera'
     | 'hikvision_camera'
+    | 'hikvision_nvr_camera'
     | 'unifi_protect_camera'
     | 'sonos_speaker'
     | 'alertify_sensor'
@@ -1440,6 +1441,45 @@ export type Device = {
                * Model reported by the Hikvision camera.
                */
               model?: string | undefined
+            }
+          | undefined
+        /**
+         * Metadata for a camera recorded by a Hikvision NVR.
+         */
+        hikvision_nvr_metadata?:
+          | {
+              /**
+               * IP address of the camera on this channel, as reported by the NVR.
+               */
+              camera_ip_address?: string | undefined
+              /**
+               * Model of the camera on this channel, as reported by the NVR.
+               */
+              camera_model?: string | undefined
+              /**
+               * Serial number of the camera on this channel, as reported by the NVR.
+               */
+              camera_serial_number?: string | undefined
+              /**
+               * ID of the NVR video channel this camera is on.
+               */
+              channel_id?: string | undefined
+              /**
+               * Name of the video channel configured on the NVR.
+               */
+              channel_name?: string | undefined
+              /**
+               * Model of the Hikvision NVR.
+               */
+              nvr_model?: string | undefined
+              /**
+               * Name given to the NVR when it was connected to Seam.
+               */
+              nvr_name?: string | undefined
+              /**
+               * Serial number of the Hikvision NVR that records this camera.
+               */
+              nvr_serial_number?: string | undefined
             }
           | undefined
         /**

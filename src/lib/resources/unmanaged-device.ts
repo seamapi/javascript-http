@@ -194,6 +194,7 @@ export type UnmanagedDevice = {
     | 'arlo_camera'
     | 'reolink_camera'
     | 'hikvision_camera'
+    | 'hikvision_nvr_camera'
     | 'unifi_protect_camera'
     | 'sonos_speaker'
     | 'alertify_sensor'
