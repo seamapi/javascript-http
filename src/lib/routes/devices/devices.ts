@@ -528,6 +528,7 @@ export type DevicesListParameters = {
         | 'two_n_device_missing_timezone'
         | 'hub_required_for_additional_capabilities'
         | 'service_mode'
+        | 'water_not_circulating'
         | 'provider_issue'
         | 'keynest_unsupported_locker'
         | 'accessory_keypad_setup_required'
