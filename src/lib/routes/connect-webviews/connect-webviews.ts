@@ -384,6 +384,7 @@ export type ConnectWebviewsCreateParameters = {
         | 'pentair_intellicenter'
         | 'hikvision_terminal'
         | 'hikvision_camera'
+        | 'hikvision_nvr'
         | 'tuya'
         | 'hid_cm'
         | 'google_nest'
