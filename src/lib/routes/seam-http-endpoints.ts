@@ -3433,7 +3433,7 @@ export class SeamHttpEndpoints {
   }
 
   /**
-   * Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields. The returned action attempt stays `pending` until the pool controller reports the requested state back, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`.
+   * Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields. The returned action attempt stays `pending` until the pool controller reports the requested state back, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`. While heating is on and the water is not circulating, the device carries a `water_not_circulating` warning, because the heater cannot heat water that is not flowing through it.
    */
   get '/pools/heat'(): (
     parameters: PoolsHeatParameters,
