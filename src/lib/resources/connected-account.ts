@@ -380,6 +380,24 @@ export type ConnectedAccount = {
          * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
          */
         warning_code: 'setup_required'
+      } /**
+     * Indicates that the provider accepts the connected account's credentials but denies Seam's requests for the account's resources, so Seam cannot sync the account's devices and other resources. The warning message gives the details. Seam removes this warning after the next successful sync.
+     */
+    | {
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: 'provider_access_denied'
       }
   >
 }
