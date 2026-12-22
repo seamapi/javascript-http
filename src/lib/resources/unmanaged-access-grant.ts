@@ -467,6 +467,29 @@ export type UnmanagedAccessGrant = {
          * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
          */
         warning_code: 'mobile_key_withheld'
+      } /**
+     * Indicates that Seam cannot issue one of this access grant's access methods because the user already holds as many credentials of that kind as the access system allows, and Seam cannot safely replace the existing one. The access method carries an `access_not_provisioned` error with the reason. The other access methods are not affected. This warning clears automatically once the access method is issued.
+     */
+    | {
+        /**
+         * ID of the access method that Seam cannot issue.
+         */
+        access_method_id: string
+
+        /**
+         * Date and time at which Seam created the warning.
+         */
+        created_at: string
+
+        /**
+         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+         */
+        message: string
+
+        /**
+         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+         */
+        warning_code: 'credential_capacity_reached'
       }
   >
 
