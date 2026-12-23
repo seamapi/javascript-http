@@ -1667,7 +1667,6 @@ export type ActionAttempt =
            */
           warning_code:
             | 'being_deleted'
-            | 'updating_access_times'
             | 'pulled_backup_access_code'
             | 'delay_in_issuing'
             | 'user_identity_missing_email_address'
