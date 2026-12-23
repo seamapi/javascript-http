@@ -336,29 +336,6 @@ export type AccessGrant = {
          */
         warning_code: 'overprovisioned_access'
       } /**
-     * Indicates that the access times for this [access grant](https://www.seam.co/docs/use-cases/granting-access) are being updated.
-     */
-    | {
-        /**
-         * IDs of the access methods being updated.
-         */
-        access_method_ids: Array<string>
-
-        /**
-         * Date and time at which Seam created the warning.
-         */
-        created_at: string
-
-        /**
-         * Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
-         */
-        message: string
-
-        /**
-         * Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
-         */
-        warning_code: 'updating_access_times'
-      } /**
      * Indicates that the requested PIN code could not be used, so a different code was assigned. For example, the code was already in use on a device, or the access system rejected it because it did not meet its PIN rules.
      */
     | {
