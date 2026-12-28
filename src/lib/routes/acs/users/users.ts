@@ -317,30 +317,6 @@ export class SeamHttpAcsUsers {
   }
 
   /**
-   * Revokes access to all [entrances](https://www.seam.co/docs/api/acs/entrances/object) for a specified [access system user](https://www.seam.co/docs/low-level-apis/access-systems/user-management).
-   */
-  revokeAccessToAllEntrances(
-    parameters: AcsUsersRevokeAccessToAllEntrancesParameters,
-    options: AcsUsersRevokeAccessToAllEntrancesOptions = {},
-  ): AcsUsersRevokeAccessToAllEntrancesRequest {
-    return new SeamHttpRequest(this, {
-      pathname: '/acs/users/revoke_access_to_all_entrances',
-      method: 'POST',
-      body: parameters,
-      parameters,
-      hasRequiredParameters: true,
-      requiredParameterNames: [],
-      atLeastOneParameterNames: [
-        'acs_system_id',
-        'acs_user_id',
-        'user_identity_id',
-      ],
-      responseKey: undefined,
-      options,
-    })
-  }
-
-  /**
    * [Suspends](https://www.seam.co/docs/low-level-apis/access-systems/user-management/suspending-and-unsuspending-users#suspend-an-acs-user) a specified [access system user](https://www.seam.co/docs/low-level-apis/access-systems/user-management). Suspending an access system user revokes their access temporarily. To restore an access system user's access, you can [unsuspend](https://www.seam.co/docs/api/acs/users/unsuspend) them.
    */
   suspend(
@@ -658,36 +634,6 @@ export type AcsUsersRemoveFromAccessGroupRequest = SeamHttpRequest<
 >
 
 export interface AcsUsersRemoveFromAccessGroupOptions {}
-
-export type AcsUsersRevokeAccessToAllEntrancesParameters = RequireAtLeastOne<
-  {
-    /**
-     * ID of the access system for which you want to revoke access. You can only provide acs_system_id with user_identity_id.
-     */
-    acs_system_id?: string | undefined
-    /**
-     * ID of the access system user for whom you want to revoke access. You can only provide acs_user_id or user_identity_id.
-     */
-    acs_user_id?: string | undefined
-    /**
-     * ID of the user identity for whom you want to revoke access. You can only provide acs_user_id or user_identity_id.
-     */
-    user_identity_id?: string | undefined
-  },
-  'acs_system_id' | 'acs_user_id' | 'user_identity_id'
->
-
-/**
- * @deprecated Use AcsUsersRevokeAccessToAllEntrancesRequest instead.
- */
-export type AcsUsersRevokeAccessToAllEntrancesResponse = void
-
-export type AcsUsersRevokeAccessToAllEntrancesRequest = SeamHttpRequest<
-  void,
-  undefined
->
-
-export interface AcsUsersRevokeAccessToAllEntrancesOptions {}
 
 export type AcsUsersSuspendParameters = RequireAtLeastOne<
   {

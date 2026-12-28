@@ -248,9 +248,6 @@ import {
   type AcsEntrancesGetOptions,
   type AcsEntrancesGetParameters,
   type AcsEntrancesGetRequest,
-  type AcsEntrancesGrantAccessOptions,
-  type AcsEntrancesGrantAccessParameters,
-  type AcsEntrancesGrantAccessRequest,
   type AcsEntrancesListCredentialsWithAccessOptions,
   type AcsEntrancesListCredentialsWithAccessParameters,
   type AcsEntrancesListCredentialsWithAccessRequest,
@@ -299,9 +296,6 @@ import {
   type AcsUsersRemoveFromAccessGroupOptions,
   type AcsUsersRemoveFromAccessGroupParameters,
   type AcsUsersRemoveFromAccessGroupRequest,
-  type AcsUsersRevokeAccessToAllEntrancesOptions,
-  type AcsUsersRevokeAccessToAllEntrancesParameters,
-  type AcsUsersRevokeAccessToAllEntrancesRequest,
   type AcsUsersSuspendOptions,
   type AcsUsersSuspendParameters,
   type AcsUsersSuspendRequest,
@@ -1984,22 +1978,6 @@ export class SeamHttpEndpoints {
   }
 
   /**
-   * Grants a specified [access system user](https://www.seam.co/docs/low-level-apis/access-systems/user-management) access to a specified [access system entrance](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details).
-   */
-  get '/acs/entrances/grant_access'(): (
-    parameters: AcsEntrancesGrantAccessParameters,
-    options?: AcsEntrancesGrantAccessOptions,
-  ) => AcsEntrancesGrantAccessRequest {
-    const { client, defaults } = this
-    return function acsEntrancesGrantAccess(
-      ...args: Parameters<SeamHttpAcsEntrances['grantAccess']>
-    ): ReturnType<SeamHttpAcsEntrances['grantAccess']> {
-      const seam = SeamHttpAcsEntrances.fromClient(client, defaults)
-      return seam.grantAccess(...args)
-    }
-  }
-
-  /**
    * Returns a list of all [access system entrances](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details).
    */
   get '/acs/entrances/list'(): (
@@ -2228,22 +2206,6 @@ export class SeamHttpEndpoints {
     ): ReturnType<SeamHttpAcsUsers['removeFromAccessGroup']> {
       const seam = SeamHttpAcsUsers.fromClient(client, defaults)
       return seam.removeFromAccessGroup(...args)
-    }
-  }
-
-  /**
-   * Revokes access to all [entrances](https://www.seam.co/docs/api/acs/entrances/object) for a specified [access system user](https://www.seam.co/docs/low-level-apis/access-systems/user-management).
-   */
-  get '/acs/users/revoke_access_to_all_entrances'(): (
-    parameters: AcsUsersRevokeAccessToAllEntrancesParameters,
-    options?: AcsUsersRevokeAccessToAllEntrancesOptions,
-  ) => AcsUsersRevokeAccessToAllEntrancesRequest {
-    const { client, defaults } = this
-    return function acsUsersRevokeAccessToAllEntrances(
-      ...args: Parameters<SeamHttpAcsUsers['revokeAccessToAllEntrances']>
-    ): ReturnType<SeamHttpAcsUsers['revokeAccessToAllEntrances']> {
-      const seam = SeamHttpAcsUsers.fromClient(client, defaults)
-      return seam.revokeAccessToAllEntrances(...args)
     }
   }
 
@@ -4752,14 +4714,12 @@ export type SeamHttpEndpointMutationPaths =
   | '/acs/encoders/simulate/next_credential_encode_will_succeed'
   | '/acs/encoders/simulate/next_credential_scan_will_fail'
   | '/acs/encoders/simulate/next_credential_scan_will_succeed'
-  | '/acs/entrances/grant_access'
   | '/acs/entrances/unlock'
   | '/acs/systems/report_devices'
   | '/acs/users/add_to_access_group'
   | '/acs/users/create'
   | '/acs/users/delete'
   | '/acs/users/remove_from_access_group'
-  | '/acs/users/revoke_access_to_all_entrances'
   | '/acs/users/suspend'
   | '/acs/users/unsuspend'
   | '/acs/users/update'
