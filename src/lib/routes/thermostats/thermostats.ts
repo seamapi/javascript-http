@@ -810,6 +810,7 @@ export type ThermostatsListParameters = {
     | 'nexia_thermostat'
     | 'mysa_thermostat'
     | 'smartthings_thermostat'
+    | 'tuya_thermostat'
     | undefined
   /**
    * Array of device types by which you want to filter thermostat devices.
@@ -827,6 +828,7 @@ export type ThermostatsListParameters = {
         | 'nexia_thermostat'
         | 'mysa_thermostat'
         | 'smartthings_thermostat'
+        | 'tuya_thermostat'
       >
     | undefined
   /**
@@ -846,6 +848,7 @@ export type ThermostatsListParameters = {
     | 'sensibo'
     | 'smartthings'
     | 'tado'
+    | 'tuya'
     | undefined
 }
 
