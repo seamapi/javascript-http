@@ -3497,7 +3497,7 @@ export class SeamHttpEndpoints {
   }
 
   /**
-   * Deletes a specified pool schedule. If the schedule is active, Seam turns the heating off right away unless another schedule is active. A client session for a customer can delete only the pool schedules that it created.
+   * Deletes a specified pool schedule. If the schedule is active, Seam turns the heating off right away unless another schedule is active. A client session for a customer can delete only the pool schedules that it created. A pool schedule that a reservation automation created follows its reservation and cannot be deleted.
    */
   get '/pools/schedules/delete'(): (
     parameters: PoolsSchedulesDeleteParameters,
@@ -3545,7 +3545,7 @@ export class SeamHttpEndpoints {
   }
 
   /**
-   * Updates a specified pool schedule. Seam applies the change to the pool or spa right away if it affects the heating now. A client session for a customer can update only the pool schedules that it created.
+   * Updates a specified pool schedule. Seam applies the change to the pool or spa right away if it affects the heating now. A client session for a customer can update only the pool schedules that it created. A pool schedule that a reservation automation created follows its reservation and cannot be updated.
    */
   get '/pools/schedules/update'(): (
     parameters: PoolsSchedulesUpdateParameters,
