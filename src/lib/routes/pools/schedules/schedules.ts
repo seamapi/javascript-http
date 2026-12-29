@@ -162,7 +162,7 @@ export class SeamHttpPoolsSchedules {
   }
 
   /**
-   * Creates a pool schedule, which heats specified pool or spa water to a set point from `starts_at` until `ends_at`. When the schedule ends, Seam turns the heating off unless another schedule is active. When schedules on the same water overlap, Seam heats to the highest set point among them. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields.
+   * Creates a pool schedule, which heats specified pool or spa water to a set point from `starts_at` until `ends_at`. When the schedule ends, Seam turns the heating off unless another schedule is active. When schedules on the same water overlap, Seam heats to the highest set point among them. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields. A heater only heats water that is flowing through it, so Seam starts circulation when it is needed and the pool or spa supports it, unless you set `will_start_circulation` to `false`.
    */
   create(
     parameters: PoolsSchedulesCreateParameters,
@@ -305,6 +305,11 @@ export type PoolsSchedulesCreateParameters = {
      */
     heating_set_point_fahrenheit?: number | undefined
   }
+
+  /**
+   * Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Defaults to `true`, because a heater only heats water that is flowing through it. Running the pump uses electricity; set this to `false` to leave the pump alone. Seam stops only circulation that it started, once the water reaches the set point or the schedule ends. If circulation stops during the schedule, Seam waits about an hour before starting it again. Not every pool or spa supports this: if Seam cannot start circulation for the water, the schedule still turns the heating on, and carries a `water_not_circulating` warning while the water is not circulating.
+   */
+  will_start_circulation?: boolean | undefined
 }
 
 /**
@@ -422,6 +427,10 @@ export type PoolsSchedulesUpdateParameters = {
         heating_set_point_fahrenheit?: number | undefined
       }
     | undefined
+  /**
+   * Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. If you set this to `false` while Seam is running circulation for the schedule, Seam stops it once the heater is no longer firing, or after about two hours.
+   */
+  will_start_circulation?: boolean | undefined
 }
 
 /**
