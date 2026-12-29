@@ -420,6 +420,44 @@ export type AcsUser = {
               acs_access_group_id: string | null
             }
           } /**
+         * Seam is in the process of pushing a change to the entrances this user can open to the integrated access system.
+         */
+        | {
+            /**
+             * Date and time at which the mutation was created.
+             */
+            created_at: string
+
+            /**
+             * Old entrance membership.
+             */
+            from: {
+              /**
+               * Old entrance ID.
+               */
+              acs_entrance_id: string | null
+            }
+
+            /**
+             * Detailed description of the mutation.
+             */
+            message: string
+
+            /**
+             * Mutation code to indicate that Seam is in the process of pushing a change to the entrances this user can open to the integrated access system.
+             */
+            mutation_code: 'updating_entrance_membership'
+
+            /**
+             * New entrance membership.
+             */
+            to: {
+              /**
+               * New entrance ID.
+               */
+              acs_entrance_id: string | null
+            }
+          } /**
          * A scheduled access group membership change is pending for this user.
          */
         | {
