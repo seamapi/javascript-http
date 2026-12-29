@@ -3237,7 +3237,7 @@ export class SeamHttpEndpoints {
   /**
    * Deletes a [noise threshold](https://www.seam.co/docs/capability-guides/noise-sensors/configure-noise-threshold-settings) from a [noise sensor](https://www.seam.co/docs/capability-guides/noise-sensors).
    *
-   * For Minut sensors, Seam does not change thresholds that Minut manages through a noise preset, which can be shared across homes. If the home of the sensor is assigned a noise preset, the request fails with a `noise_threshold_managed_by_noise_profile` error; edit the noise preset in the Minut app instead. If Minut answers but Seam cannot tell which noise preset applies to the home of the sensor, the request fails with a `noise_profile_assignment_unverified` error and nothing is changed; try again. If Seam cannot complete the check, for example because Minut does not answer in time, Seam queues the action attempt, which can still end with either error.
+   * For Minut sensors, Seam does not change thresholds that Minut manages through a noise preset, which can be shared across homes. If the home of the sensor is assigned a noise preset, the request fails with a `noise_threshold_managed_by_noise_profile` error; edit the noise preset in the Minut app instead. If Minut answers but Seam cannot tell which noise preset applies to the home of the sensor, the request fails with a `noise_profile_assignment_unverified` error and nothing is changed; try again. If Seam cannot complete the check, for example because Minut does not answer in time, the request can succeed although the threshold is not deleted; list the thresholds to confirm the deletion.
    */
   get '/noise_sensors/noise_thresholds/delete'(): (
     parameters: NoiseSensorsNoiseThresholdsDeleteParameters,
@@ -3296,7 +3296,7 @@ export class SeamHttpEndpoints {
   /**
    * Updates a [noise threshold](https://www.seam.co/docs/capability-guides/noise-sensors/configure-noise-threshold-settings) for a [noise sensor](https://www.seam.co/docs/capability-guides/noise-sensors).
    *
-   * For Minut sensors, Seam does not change thresholds that Minut manages through a noise preset, which can be shared across homes. If the home of the sensor is assigned a noise preset, the request fails with a `noise_threshold_managed_by_noise_profile` error; edit the noise preset in the Minut app instead. If Minut answers but Seam cannot tell which noise preset applies to the home of the sensor, the request fails with a `noise_profile_assignment_unverified` error and nothing is changed; try again. If Seam cannot complete the check, for example because Minut does not answer in time, Seam queues the action attempt, which can still end with either error.
+   * For Minut sensors, Seam does not change thresholds that Minut manages through a noise preset, which can be shared across homes. If the home of the sensor is assigned a noise preset, the request fails with a `noise_threshold_managed_by_noise_profile` error; edit the noise preset in the Minut app instead. If Minut answers but Seam cannot tell which noise preset applies to the home of the sensor, the request fails with a `noise_profile_assignment_unverified` error and nothing is changed; try again. If Seam cannot complete the check, for example because Minut does not answer in time, the request can succeed although the threshold is not changed; get the threshold to confirm the change.
    */
   get '/noise_sensors/noise_thresholds/update'(): (
     parameters: NoiseSensorsNoiseThresholdsUpdateParameters,
