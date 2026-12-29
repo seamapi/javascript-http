@@ -4,7 +4,7 @@
  */
 
 /**
- * Represents a pool schedule, which heats pool or spa water to a set point between a start and an end time. When schedules on the same water overlap, Seam heats to the highest set point among them. Pool heating needs circulating water, and Seam never starts pumps or moves valves.
+ * Represents a pool schedule, which heats pool or spa water to a set point between a start and an end time. When schedules on the same water overlap, Seam heats to the highest set point among them. A heater only heats water that is flowing through it, so Seam starts circulation when it is needed and the pool or spa supports it, unless `will_start_circulation` is `false`. Seam never moves valves.
  */
 export type PoolSchedule = {
   /**
@@ -85,7 +85,7 @@ export type PoolSchedule = {
    */
   warnings: Array<
     /**
-     * Indicates that the pool schedule is active but the pool or spa water is not circulating, so the heater cannot heat it. Pool schedules do not start circulation; the water heats once the pool's own pump schedule or someone at the pool starts the pump.
+     * Indicates that the pool schedule is active but the pool or spa water is not circulating, so the heater cannot heat it. The warning message says whether Seam will start circulation. If Seam cannot start it for this pool or spa, or the schedule's `will_start_circulation` is `false`, the water heats once the pool's own pump schedule or someone at the pool starts the pump.
      */
     | {
         /**
@@ -122,6 +122,11 @@ export type PoolSchedule = {
         warning_code: 'schedule_activation_may_fail'
       }
   >
+
+  /**
+   * Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Not every pool or spa supports this. Seam stops only circulation that it started.
+   */
+  will_start_circulation: boolean
 
   /**
    * ID of the workspace that contains the pool schedule.

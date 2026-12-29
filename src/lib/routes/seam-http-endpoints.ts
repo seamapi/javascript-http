@@ -3443,7 +3443,7 @@ export class SeamHttpEndpoints {
   }
 
   /**
-   * Creates a pool schedule, which heats specified pool or spa water to a set point from `starts_at` until `ends_at`. When the schedule ends, Seam turns the heating off unless another schedule is active. When schedules on the same water overlap, Seam heats to the highest set point among them. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields.
+   * Creates a pool schedule, which heats specified pool or spa water to a set point from `starts_at` until `ends_at`. When the schedule ends, Seam turns the heating off unless another schedule is active. When schedules on the same water overlap, Seam heats to the highest set point among them. The set point must be within the range reported by the device's `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields. A heater only heats water that is flowing through it, so Seam starts circulation when it is needed and the pool or spa supports it, unless you set `will_start_circulation` to `false`.
    */
   get '/pools/schedules/create'(): (
     parameters: PoolsSchedulesCreateParameters,

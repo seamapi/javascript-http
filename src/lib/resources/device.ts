@@ -3639,7 +3639,7 @@ export type Device = {
          */
         warning_code: 'service_mode'
       } /**
-     * Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass `will_start_circulation` to `/pools/heat`.
+     * Indicates that heating is on but the pool or spa water is not circulating, so the heater cannot heat it. The warning clears once the water circulates or heating is turned off. To have Seam start circulation when you request heating, pass `will_start_circulation` to `/pools/heat`. Pool schedules start circulation by default where the pool or spa supports it.
      */
     | {
         /**
