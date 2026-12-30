@@ -268,6 +268,8 @@ export type ActionAttemptsListParameters = {
         | 'PLAY_SPEAKER_FAVORITE'
         | 'PLAY_SPEAKER_AUDIO_CLIP'
         | 'SET_TEMPERATURE_CONTROLLER_MODE'
+        | 'SWITCH_ON'
+        | 'SWITCH_OFF'
         | 'SYNC_ACCESS_CODES'
         | 'CREATE_ACCESS_CODE'
         | 'DELETE_ACCESS_CODE'
