@@ -386,6 +386,7 @@ export type ConnectWebviewsCreateParameters = {
         | 'hikvision_camera'
         | 'hikvision_nvr'
         | 'tuya'
+        | 'shelly'
         | 'hid_cm'
         | 'google_nest'
         | 'hikvision'
