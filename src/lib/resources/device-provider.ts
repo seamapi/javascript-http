@@ -190,6 +190,7 @@ export type DeviceProvider = {
     | 'hikvision_camera'
     | 'hikvision_nvr'
     | 'tuya'
+    | 'shelly'
 
   /**
    * Display name for the device provider.

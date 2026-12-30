@@ -631,6 +631,7 @@ export type DevicesListParameters = {
     | 'hikvision_camera'
     | 'hikvision_nvr'
     | 'tuya'
+    | 'shelly'
     | undefined
   /**
    * Identifies the specific page of results to return, obtained from the previous page's `next_page_cursor`.
