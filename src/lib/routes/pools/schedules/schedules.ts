@@ -174,12 +174,7 @@ export class SeamHttpPoolsSchedules {
       body: parameters,
       parameters,
       hasRequiredParameters: true,
-      requiredParameterNames: [
-        'device_id',
-        'ends_at',
-        'starts_at',
-        'temperature_setting',
-      ],
+      requiredParameterNames: ['device_id', 'ends_at', 'starts_at'],
       atLeastOneParameterNames: [],
       responseKey: 'pool_schedule',
       options,
@@ -293,19 +288,20 @@ export type PoolsSchedulesCreateParameters = {
   starts_at: string
 
   /**
-   * Temperature setting that Seam applies during the schedule.
+   * Temperature setting that Seam applies during the schedule. Required, unless a relay heats the pool: a relay only turns the heater on and off, so it does not take a temperature setting.
    */
-  temperature_setting: {
-    /**
-     * Temperature to which Seam heats the water, in °C. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`.
-     */
-    heating_set_point_celsius?: number | undefined
-    /**
-     * Temperature to which Seam heats the water, in °F. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`.
-     */
-    heating_set_point_fahrenheit?: number | undefined
-  }
-
+  temperature_setting?:
+    | {
+        /**
+         * Temperature to which Seam heats the water, in °C. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`.
+         */
+        heating_set_point_celsius?: number | undefined
+        /**
+         * Temperature to which Seam heats the water, in °F. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`.
+         */
+        heating_set_point_fahrenheit?: number | undefined
+      }
+    | undefined
   /**
    * Indicates whether Seam starts water circulation during the schedule when heating is on but the water is not circulating. Defaults to `true`, because a heater only heats water that is flowing through it. Running the pump uses electricity; set this to `false` to leave the pump alone. Seam stops only circulation that it started, once the water reaches the set point or the schedule ends. If circulation stops during the schedule, Seam waits about an hour before starting it again. Not every pool or spa supports this: if Seam cannot start circulation for the water, the schedule still turns the heating on, and carries a `water_not_circulating` warning while the water is not circulating.
    */
