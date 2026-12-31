@@ -277,19 +277,20 @@ export type AccessCodesUnmanagedConvertToManagedParameters = {
   access_code_id: string
 
   /**
-   * @deprecated Use `allow_external_modifications` instead.
+   * @deprecated Converted access codes always allow external modifications. To prevent external modifications, create the access code with `/access_codes/create`.
    */
   allow_external_modification?: boolean | undefined
   /**
-   * Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed.
+   * Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed. A converted access code always allows external modifications, so you can only pass `true`.
+   * @deprecated Converted access codes always allow external modifications. To prevent external modifications, create the access code with `/access_codes/create`.
    */
   allow_external_modifications?: boolean | undefined
   /**
-   * Indicates whether to convert the access code even though another Seam workspace manages the same code on the device. The other workspace keeps managing its copy of the code. When `force` takes effect and you do not specify `allow_external_modifications`, external modifications default to allowed, so that a change the other workspace makes to the code is kept rather than reverted.
+   * Indicates whether to convert the access code even though another Seam workspace manages the same code on the device. The other workspace keeps managing its copy of the code.
    */
   force?: boolean | undefined
   /**
-   * @deprecated Use `allow_external_modifications` instead.
+   * @deprecated Converted access codes always allow external modifications. To prevent external modifications, create the access code with `/access_codes/create`.
    */
   is_external_modification_allowed?: boolean | undefined
 }
@@ -399,19 +400,20 @@ export type AccessCodesUnmanagedUpdateParameters = {
   access_code_id: string
 
   /**
-   * @deprecated Use `allow_external_modifications` instead.
+   * @deprecated Converted access codes always allow external modifications. To prevent external modifications, create the access code with `/access_codes/create`.
    */
   allow_external_modification?: boolean | undefined
   /**
-   * Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed.
+   * Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. A converted access code always allows external modifications, so you can only pass `true`.
+   * @deprecated Converted access codes always allow external modifications. To prevent external modifications, create the access code with `/access_codes/create`.
    */
   allow_external_modifications?: boolean | undefined
   /**
-   * Indicates whether to convert the access code to managed even though another Seam workspace manages the same code on the device. The other workspace keeps managing its copy of the code. When `force` takes effect and you do not specify `allow_external_modifications`, external modifications default to allowed, so that a change the other workspace makes to the code is kept rather than reverted.
+   * Indicates whether to convert the access code to managed even though another Seam workspace manages the same code on the device. The other workspace keeps managing its copy of the code.
    */
   force?: boolean | undefined
   /**
-   * @deprecated Use `allow_external_modifications` instead.
+   * @deprecated Converted access codes always allow external modifications. To prevent external modifications, create the access code with `/access_codes/create`.
    */
   is_external_modification_allowed?: boolean | undefined
 
