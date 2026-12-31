@@ -91,7 +91,7 @@
   "devDependencies": {
     "@seamapi/blueprint": "^1.15.1",
     "@seamapi/fake-seam-connect": "^2.0.4",
-    "@seamapi/smith": "^1.4.0",
+    "@seamapi/smith": "^1.4.3",
     "@seamapi/types": "1.1356.0",
     "@types/jsonwebtoken": "^9.0.6",
     "@types/node": "^26.6.6",
@@ -123,10 +123,13 @@
     "minimatch": "^11.0.11",
     "tar": "^8.0.2",
     "test-exclude": {
-      "glob": "^14.0.8"
+      "glob": "^15.0.14"
     },
     "typedoc": {
       "minimatch": "^10.2.6"
+    },
+    "@vercel/nft": {
+      "glob": "^15.0.14"
     }
   }
 }
