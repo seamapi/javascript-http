@@ -749,11 +749,12 @@ export type AccessCodesUpdateParameters = {
   access_code_id: string
 
   /**
-   * @deprecated Use `allow_external_modifications` instead.
+   * @deprecated You can only choose whether an access code allows external modifications when you create it with `/access_codes/create`. Passing the access code's current value has no effect, and passing a different value returns an error.
    */
   allow_external_modification?: boolean | undefined
   /**
-   * Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`.
+   * Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed.
+   * @deprecated You can only choose whether an access code allows external modifications when you create it with `/access_codes/create`. Passing the access code's current value has no effect, and passing a different value returns an error.
    */
   allow_external_modifications?: boolean | undefined
 
@@ -771,7 +772,7 @@ export type AccessCodesUpdateParameters = {
    */
   ends_at?: string | undefined
   /**
-   * @deprecated Use `allow_external_modifications` instead.
+   * @deprecated You can only choose whether an access code allows external modifications when you create it with `/access_codes/create`. Passing the access code's current value has no effect, and passing a different value returns an error.
    */
   is_external_modification_allowed?: boolean | undefined
   /**
