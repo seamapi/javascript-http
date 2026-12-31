@@ -247,6 +247,13 @@ export type PoolsHeatParameters = {
   device_id: string
 
   /**
+   * ---
+   *       undocumented: Unreleased.
+   *       ---
+   *       Date and time at which heating stops, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Required when a relay heats the pool, and not supported otherwise. A relay only turns the heater on and off, so it does not take a set point. The relay runs the timer itself, so heating stops even if the relay loses its connection.
+   */
+  ends_at?: string | undefined
+  /**
    * Target water temperature in °C. Provide exactly one of `heating_set_point_celsius` and `heating_set_point_fahrenheit`.
    */
   heating_set_point_celsius?: number | undefined
