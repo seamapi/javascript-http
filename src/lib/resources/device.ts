@@ -2451,7 +2451,7 @@ export type Device = {
                */
               device_type?: string | undefined
               /**
-               * IANA timezone for the Ultraloq device.
+               * No longer populated. The device's time zone is in `location.time_zone`.
                */
               time_zone?: string | null | undefined
             }
